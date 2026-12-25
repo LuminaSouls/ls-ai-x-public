@@ -1,0 +1,5 @@
+<resources>
+    <string name="app_name">LS AI X</string>
+    <color name="bg">#12081F</color>
+    <string name="asset_statements" translatable="false">[{\"relation\": [\"delegate_permission/common.handle_all_urls\"], \"target\": {\"namespace\": \"web\", \"site\": \"https://AGENT_HOST\"}}]</string>
+</resources>
