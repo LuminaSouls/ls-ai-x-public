@@ -1,0 +1,28 @@
+plugins { id "com.android.application" }
+
+def host = (project.findProperty("agentHost") ?: "13-50-225-237.sslip.io").toString()
+
+android {
+    namespace "com.luminasouls.lsaix"
+    compileSdk 34
+    defaultConfig {
+        applicationId "com.luminasouls.lsaix"
+        minSdk 24
+        targetSdk 34
+        versionCode 4
+        versionName "4.0"
+        manifestPlaceholders = [hostName: host, defaultUrl: "https://" + host + "/"]
+    }
+    signingConfigs {
+        release {
+            storeFile file(System.getenv("KEYSTORE_FILE") ?: "release.jks")
+            storePassword System.getenv("KEYSTORE_PASSWORD") ?: ""
+            keyAlias System.getenv("KEY_ALIAS") ?: "lsaix"
+            keyPassword System.getenv("KEYSTORE_PASSWORD") ?: ""
+        }
+    }
+    buildTypes { release { minifyEnabled false; signingConfig signingConfigs.release } }
+    compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+
+dependencies { implementation "com.google.androidbrowserhelper:androidbrowserhelper:2.5.0" }
