@@ -1,0 +1,1045 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>LS AI X</title>
+<link rel="manifest" href="/manifest.json">
+<meta name="theme-color" content="#12081f">
+<link rel="icon" href="/icon-192.png">
+<link rel="apple-touch-icon" href="/icon-192.png">
+<style>
+:root{--bg:#12081f;--bg2:#1c0f30;--card:#24143d;--line:#3d2763;--gold:#e8b94a;--gold2:#f6d77e;--txt:#f1e9ff;--mut:#b3a3cf;--red:#d9455f;--ok:#3fbf7f}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--txt);font-family:system-ui,"Noto Sans Arabic",sans-serif}
+body{background:radial-gradient(1200px 600px at 50% -200px,#3a1a66 0%,var(--bg) 60%) fixed}
+a{color:var(--gold2)}
+.screen{display:none;min-height:100vh}.screen.on{display:block}
+.center{max-width:420px;margin:0 auto;padding:8vh 18px;text-align:center}
+.logo{width:180px;height:180px;border-radius:36px;box-shadow:0 0 40px #8a4dff66,0 0 0 2px #e8b94a55}
+h1{font-size:26px;margin:16px 0 4px;background:linear-gradient(90deg,var(--gold),var(--gold2));-webkit-background-clip:text;color:transparent}
+.sub{color:var(--mut);margin:0 0 20px}
+input,textarea,select{width:100%;background:#0e0619;color:var(--txt);border:1px solid var(--line);border-radius:12px;padding:12px;font:inherit;margin:4px 0}
+input:focus,textarea:focus{outline:none;border-color:var(--gold)}
+#code{font-family:ui-monospace,monospace;font-size:20px;letter-spacing:3px;text-align:center;direction:ltr;text-transform:uppercase}
+.btn{background:linear-gradient(135deg,var(--gold),#b8862a);color:#1a0d2b;border:0;border-radius:12px;padding:11px 16px;font-weight:700;font:inherit;font-weight:700;cursor:pointer;margin:4px 2px}
+.btn.w{width:100%}.btn.g{background:#2f1c4f;color:var(--txt);border:1px solid var(--line);font-weight:500}.btn.r{background:var(--red);color:#fff}
+.btn.s{padding:6px 10px;font-size:13px}
+.err{color:#ff8fa3;min-height:1.2em}
+#splash{position:fixed;inset:0;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;z-index:50;transition:opacity .4s}
+#splash img{width:150px;height:150px;border-radius:30px;animation:pulse 1.6s infinite}
+@keyframes pulse{50%{box-shadow:0 0 50px #e8b94a88}}
+header{position:sticky;top:0;z-index:5;display:flex;direction:ltr;align-items:center;gap:10px;padding:10px 12px;background:#170b29ee;border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+header img{width:34px;height:34px;border-radius:9px}
+header .t{font-weight:800;color:var(--gold2);flex:1;cursor:pointer}
+.icon{background:none;border:0;color:var(--txt);font-size:22px;padding:4px 8px;cursor:pointer;position:relative}
+.badge{font-size:11px;padding:1px 6px;border-radius:9px;background:var(--red);color:#fff;position:absolute;top:-2px;right:-2px}
+.badge:empty,.badge.z{display:none}
+#menu{display:none;position:fixed;top:56px;right:10px;z-index:9;min-width:230px;background:var(--bg2);border:1px solid var(--line);border-radius:14px;box-shadow:0 10px 40px #000a;overflow:hidden}
+#menu.on{display:block}
+#menu button{display:block;width:100%;text-align:start;background:none;border:0;color:var(--txt);padding:12px 16px;font:inherit;cursor:pointer}
+#menu button:hover{background:#ffffff10}#menu hr{border:0;border-top:1px solid var(--line);margin:0}
+main{padding:12px;max-width:none;width:100%;box-sizing:border-box;margin:0}@media(min-width:1000px){main{padding:16px 28px}.msg,.mwrap .msg{max-width:78%}}
+section{display:none}section.on{display:block}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:10px 0}
+.card h3{margin:0 0 8px;color:var(--gold2);font-size:16px}
+.step{font-size:13px;border-inline-start:3px solid var(--line);padding:4px 8px;margin:4px 0;white-space:pre-wrap;word-break:break-word}
+.tool{border-color:#8a4dff}.observation{border-color:#4b3a6b;color:var(--mut)}.done{border-color:var(--ok)}.error{border-color:var(--red)}
+.question,.approval_needed{border-color:var(--gold)}
+.pill{font-size:11px;padding:2px 8px;border-radius:9px;background:#3d2763;color:var(--txt)}
+.pill.active,.pill.done{background:#1f5e43}.pill.revoked,.pill.failed,.pill.expired{background:#6b1f33}.pill.unused,.pill.running{background:#6b5520}
+iframe,img.live{width:100%;height:72vh;border:0;border-radius:12px;background:#000;object-fit:contain}
+table{width:100%;font-size:13px;border-collapse:collapse}th{text-align:start;color:var(--gold2);border-bottom:1px solid var(--line);padding:5px}
+td{padding:5px;border-bottom:1px solid #2e1d4b;vertical-align:top}.mono{font-family:ui-monospace,monospace;direction:ltr;unicode-bidi:embed}
+.row{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.row>*{flex:1;min-width:110px}
+.scroll{overflow-x:auto}
+.mut{color:var(--mut);font-size:13px}
+.admtabs{display:flex;gap:6px;overflow-x:auto;padding:2px 0 6px;-webkit-overflow-scrolling:touch}.admtabs .btn{flex:0 0 auto;white-space:nowrap;margin:0}
+.rrow{display:flex;gap:4px;align-items:center;margin:3px 0}.rrow select,.rrow input{flex:1;min-width:0;margin:0;padding:8px}.rrow .btn{flex:0 0 auto;margin:0}
+pre{white-space:pre-wrap;word-break:break-word;background:#0e0619;border-radius:10px;padding:8px;font-size:12px}
+/* ---- v2.1 chat layout ---- */
+html,body{height:100%}
+#s-app.on{display:flex;flex-direction:column;height:100dvh;overflow:hidden}
+#s-app main{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;width:100%;padding:12px 12px 16px}
+#s-app.chatmode main{padding-bottom:8px}
+header .t{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+#backbtn{display:none}#backbtn.on{display:inline-block}
+.dot{width:8px;height:8px;border-radius:50%;background:var(--gold);display:inline-block;animation:blink 1s infinite}
+@keyframes blink{50%{opacity:.25}}
+/* composer at the bottom */
+#composer{display:none;flex-shrink:0;background:#170b29f2;border-top:1px solid var(--line);padding:6px 8px calc(6px + env(safe-area-inset-bottom));z-index:6}
+#s-app.chatmode #composer{display:block}
+#chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-bottom:4px}
+.chip{font-size:12px;border:1px solid var(--line);background:#2f1c4f;color:var(--txt);border-radius:16px;padding:5px 10px;cursor:pointer;display:inline-flex;gap:4px;align-items:center}
+.chip.red{background:#4a1626;border-color:#7a2a40}
+.chip.work{cursor:default;border-color:var(--gold);color:var(--gold2);padding:4px 12px 4px 6px}
+.wlogo{width:22px;height:22px;border-radius:6px;animation:wspin 1.6s ease-in-out infinite}
+@keyframes wspin{0%{transform:scale(.85);box-shadow:0 0 0 #e8b94a00}50%{transform:scale(1.05);box-shadow:0 0 12px #e8b94acc}100%{transform:scale(.85);box-shadow:0 0 0 #e8b94a00}}
+#cbar{display:flex;gap:6px;align-items:flex-end}
+#cbar textarea{flex:1;margin:0;resize:none;max-height:140px;min-height:44px;border-radius:22px;padding:11px 14px;line-height:1.35}
+.round{width:44px;height:44px;flex-shrink:0;border-radius:50%;border:1px solid var(--line);background:#2f1c4f;color:var(--txt);font-size:20px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.round.go{background:linear-gradient(135deg,var(--gold),#b8862a);color:#1a0d2b;border:0}
+#atts{display:flex;gap:6px;flex-wrap:wrap}
+/* chat list */
+.citem{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:8px 0;cursor:pointer}
+.citem .tt{flex:1;min-width:0}.citem .tt b{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.citem .tt span{font-size:12px;color:var(--mut);display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.xbtn{background:none;border:0;color:var(--mut);font-size:18px;cursor:pointer;padding:4px}
+.hello{text-align:center;color:var(--mut);padding:30px 10px}.hello img{width:84px;height:84px;border-radius:20px}
+/* messages */
+.msg{max-width:88%;margin:8px 0;padding:10px 12px;border-radius:16px;white-space:pre-wrap;word-break:break-word;line-height:1.5;position:relative}
+.msg.u{background:#3a2160;margin-inline-start:auto;border-end-end-radius:4px}
+.msg.a{background:var(--card);border:1px solid var(--line);margin-inline-end:auto;border-end-start-radius:4px}
+.msg.e{background:#3a1222;border:1px solid #7a2a40}
+.msg.sys{background:none;border:0;color:var(--mut);font-size:13px;text-align:center;max-width:100%;margin:6px auto}
+.msg pre{position:relative;margin:6px 0;direction:ltr;text-align:left;white-space:pre-wrap}
+.msg code{background:#0e0619;border-radius:5px;padding:1px 5px;font-family:ui-monospace,monospace;direction:ltr;unicode-bidi:embed}
+.tools{display:flex;gap:4px;justify-content:flex-end;margin-top:4px}
+.cp{background:none;border:1px solid var(--line);color:var(--mut);border-radius:8px;font-size:12px;padding:2px 8px;cursor:pointer}
+pre .cp{position:absolute;top:4px;right:4px;background:#24143d}
+.att{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}.att img{max-width:160px;max-height:160px;border-radius:10px}
+.att span{font-size:12px;background:#0e0619;border-radius:8px;padding:3px 8px}
+.ask{border:1px solid var(--gold);background:#2a1a12;border-radius:16px;padding:12px;margin:10px 0;max-width:94%}
+.ask .q{white-space:pre-wrap;word-break:break-word;margin-bottom:8px}
+.ask .row2{display:flex;gap:6px;align-items:center}.ask .row2 input{flex:1;margin:0}
+.ask.closed{opacity:.6;border-color:var(--line);background:var(--card)}
+.ask.closed input,.ask.closed .btn{display:none}
+.ask .xbtn{position:absolute;top:-12px;inset-inline-start:8px;width:28px;height:28px;background:#2a1a12;border:1px solid var(--line);border-radius:50%;color:var(--txt);font-size:14px;line-height:1;cursor:pointer;z-index:2}.ask.closed .xbtn{display:none}
+.typing{display:inline-flex;gap:6px;align-items:center;color:var(--mut);font-size:13px;padding:8px 12px;background:var(--card);border:1px solid var(--line);border-radius:16px;margin:6px 0}
+.steps{font-size:12px;color:var(--mut);display:none;border-inline-start:2px solid var(--line);padding-inline-start:8px;margin:4px 0}
+.showsteps .steps{display:block}
+/* live overlay */
+#liveov{display:none;position:fixed;inset:0;background:#000;z-index:40;flex-direction:column}
+#liveov.on{display:flex}
+#liveov .bar{display:flex;align-items:center;gap:8px;padding:8px;background:#170b29;direction:ltr}
+#liveov iframe,#liveov img{flex:1;width:100%;height:auto;border:0;border-radius:0;object-fit:contain;background:#000}
+.secret{-webkit-text-security:disc}
+.copyrow{display:flex;gap:6px;align-items:center;margin:4px 0}.copyrow .mono{flex:1;background:#0e0619;border-radius:8px;padding:8px;font-size:15px;letter-spacing:1px}
+.cp.ic{display:inline-flex;align-items:center;justify-content:center;width:30px;height:30px;padding:0;border-radius:9px;background:#ffffff0d;border:1px solid #ffffff1a;color:#cbbbe6;transition:.15s}
+.cp.ic:active{transform:scale(.9)}.cp.ok{color:#5ee08a;border-color:#5ee08a66}
+.mwrap{display:flex;flex-direction:column;margin:10px 0}.mwrap .msg{margin:0;max-width:88%}.mwrap.u{align-items:flex-end}.mwrap.a{align-items:flex-start}.mwrap.sys{align-items:center}
+
+.acts{display:flex;gap:2px;margin-top:3px;padding:0 4px;opacity:.75}.mwrap.sys .acts{display:none}
+.acts .cp.ic{width:28px;height:28px;background:none;border:0;border-radius:8px;color:var(--mut)}.acts .cp.ic:hover{background:#ffffff12;color:var(--txt)}
+.acts .cp.ok{color:#5ee08a}.ask{position:relative}.ask .acts{justify-content:flex-end;margin-top:6px}
+.cbh .cp.ic{width:auto;padding:0 8px;gap:5px;font:12px system-ui,sans-serif;color:var(--mut)}.cbh .cp.ic span{line-height:1}
+#lockov{display:none;position:fixed;inset:0;background:#000b;z-index:45;align-items:center;justify-content:center}#lockov.on{display:flex}
+#lockov .card{width:min(320px,88vw);text-align:center}#lockov input{text-align:center;font-size:22px;letter-spacing:6px}
+.cb{margin:8px 0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0e0619;direction:ltr;text-align:left}
+.cbh{display:flex;align-items:center;justify-content:space-between;padding:4px 6px 4px 12px;background:#1b0f2e;border-bottom:1px solid var(--line);font:12px ui-monospace,monospace;color:var(--mut)}
+.cbh .cp.ic{width:28px;height:28px;background:none;border:0}
+.cb pre{margin:0;border-radius:0;background:none}
+.round svg,.btn svg{display:block}.round.go{box-shadow:0 2px 10px #d4a84b55}
+.ico{display:inline-flex;vertical-align:middle;line-height:0}.svi{display:block}
+#menu button{display:flex;align-items:center;gap:12px}#menu .ico{color:var(--gold);opacity:.9}
+.icon{position:relative}.icon .ico svg{width:22px;height:22px}
+.livedot{width:7px;height:7px;border-radius:50%;background:#ff4d6d;display:inline-block;box-shadow:0 0 0 0 #ff4d6d99;animation:lp 1.6s infinite}
+.icon .livedot{position:absolute;top:8px;inset-inline-end:6px}
+@keyframes lp{0%{box-shadow:0 0 0 0 #ff4d6d99}70%{box-shadow:0 0 0 7px #ff4d6d00}100%{box-shadow:0 0 0 0 #ff4d6d00}}
+.chip{display:inline-flex;align-items:center;gap:6px}.chip.red .ico{color:#ff8fa3}
+.cp{display:inline-flex;align-items:center;gap:5px}
+.ask.form{width:94%;padding:14px}.ask .fh{display:flex;align-items:center;gap:8px;color:var(--gold);margin-bottom:2px}
+.ask .fs{font-size:12px;display:flex;align-items:center;gap:5px;margin:4px 0}
+.ask .fl{display:block;font-size:13px;color:var(--mut);margin:10px 2px 4px}
+.ask .fw{position:relative}.ask .fw input{width:100%;box-sizing:border-box;margin:0;padding-inline-end:40px}
+.ask .eye{position:absolute;top:50%;transform:translateY(-50%);inset-inline-end:6px;background:none;border:0;color:var(--mut);cursor:pointer}
+.ask .fsub{margin-top:12px}.ask.closed{opacity:.6}.ask.closed .eye,.ask.closed .fsub:disabled{display:none}
+</style>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/styles/github-dark.min.css">
+<script defer src="https://cdn.jsdelivr.net/gh/highlightjs/cdn-release@11.10.0/build/highlight.min.js"></script>
+<style>
+.cb pre{max-height:none;overflow-x:auto;white-space:pre;word-break:normal}
+.cb pre code{font:12.5px/1.5 ui-monospace,SFMono-Regular,Menlo,monospace;background:none;padding:0;display:block}
+.cb pre code.hljs{background:none;padding:0}
+.cbh .btns{display:flex;gap:2px}
+.cb .lines{color:var(--mut);font:11px ui-monospace,monospace;margin-inline-start:8px}
+.typing-caret::after{content:"▍";animation:blink 1s steps(1) infinite;color:var(--mut)}
+@keyframes blink{50%{opacity:0}}
+#livebox{display:none;margin:4px 10px 0;padding:6px 10px;border-radius:10px;background:#140a24;color:var(--mut);font:11.5px/1.45 ui-monospace,monospace;max-height:76px;overflow:hidden;direction:ltr;text-align:left;white-space:pre-wrap;word-break:break-word}
+.chip.q{background:#2a1a00;color:#ffcf6b}
+</style>
+<style>
+.clrow{display:flex;align-items:center;gap:8px;padding:10px 4px;border-bottom:1px solid rgba(255,255,255,.08)}
+.clrow .cli{flex:1;min-width:0}.clrow .cli b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.clm{position:relative}.clmenu{position:absolute;inset-inline-end:0;top:34px;z-index:50;background:#13203a;border:1px solid rgba(255,255,255,.15);border-radius:12px;min-width:170px;box-shadow:0 8px 24px rgba(0,0,0,.4);display:none}
+.clmenu button{display:block;width:100%;text-align:start;background:none;border:0;color:inherit;padding:11px 14px;font:inherit;cursor:pointer}.clmenu button:hover{background:rgba(255,255,255,.07)}
+.clmenu .dang{color:#ff7b7b}.clok{color:#5fd38d;font-size:12px}
+.cdp{font-size:11px;padding:2px 8px;border-radius:999px;background:rgba(95,160,255,.15);color:#9cc3ff;white-space:nowrap;margin-inline-start:6px}.cdp.soon{background:rgba(255,170,60,.18);color:#ffc172}.cdp.end{background:rgba(255,90,90,.16);color:#ff8f8f}
+</style>
+<style>
+.v4card .v4feed{max-height:52vh;overflow:auto;border:1px solid var(--line);border-radius:12px;padding:8px;margin:8px 0;background:#0003}
+.v4feed .m{margin:6px 0;padding:8px 10px;border-radius:12px;white-space:pre-wrap;font-size:14px;line-height:1.5}
+.v4feed .m.u{background:#3b2766;margin-inline-start:18%}.v4feed .m.a{background:#ffffff10;margin-inline-end:8%}.v4feed .m.s{opacity:.7;font-size:12px}
+.v4row{display:flex;gap:8px;align-items:flex-end}.v4row textarea{flex:1;border-radius:12px;padding:8px;background:#0004;color:var(--txt);border:1px solid var(--line)}
+.v4acts{display:flex;gap:8px;margin:6px 4px 2px}.v4acts button{font-size:13px;padding:6px 14px;border-radius:16px;cursor:pointer;border:1px solid}
+.v4acts .up{background:#e9b94922;border-color:#e9b949;color:#ffd77a}.v4acts .im{background:#ff8a5c22;border-color:#ff8a5c;color:#ffb08f}
+.v4note{position:fixed;inset-inline-end:14px;bottom:96px;z-index:120;max-width:340px;background:#1d1236f2;border:1px solid var(--line);border-radius:14px;padding:10px 12px;box-shadow:0 8px 30px #0008;font-size:13px}
+.v4note b{display:block;margin-bottom:4px}.v4note .x{float:inline-end;cursor:pointer;opacity:.7}
+.offrow{display:flex;gap:8px;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding:6px 0;font-size:13px}
+</style>
+</head>
+<body>
+<div id="splash"><img src="/logo.webp" alt=""><h1>LS AI X</h1><div class="sub">LuminaSouls</div></div>
+
+<!-- license activation -->
+<div id="s-login" class="screen"><div class="center">
+  <img class="logo" src="/logo.webp" alt="LS AI X">
+  <h1>LS AI X</h1><p class="sub" data-i="enterCode"></p>
+  <input id="code" maxlength="19" autocomplete="off" autocapitalize="characters" spellcheck="false" placeholder="XXXXXXXXXXXXXXX">
+  <button class="btn w" onclick="activate()" data-i="activate"></button>
+  <p class="err" id="lerr"></p>
+  <p><a href="#" onclick="$('owner').style.display='block';this.style.display='none';ownerGoogle();return false" data-i="ownerLogin"></a></p>
+  <div id="owner" style="display:none" class="card">
+    <div id="gbtn"></div>
+    <input id="tok" type="password" data-ip="ownerToken">
+    <button class="btn g w" onclick="tokLogin()" data-i="login"></button>
+  </div>
+  <p class="mut"><a href="#" onclick="toggleLang();return false">English / العربية</a> · <a href="/support?app=lsai">🛟 الدعم / Support</a></p>
+</div></div>
+
+<!-- expired / revoked -->
+<div id="s-expired" class="screen"><div class="center">
+  <img class="logo" src="/logo.webp" alt="" style="filter:grayscale(.7)">
+  <h1 id="xtitle"></h1><p class="sub" id="xmsg"></p>
+  <button class="btn w" onclick="newCode()" data-i="enterNewCode"></button>
+</div></div>
+
+<!-- app -->
+<div id="s-app" class="screen">
+<header>
+  <button class="icon" id="backbtn" onclick="history.back()" aria-label="back"><i class="ico" data-ic="back"></i></button>
+  <img src="/icon-192.png" alt="" onclick="home()"><span class="t" id="htitle" onclick="home()">LS AI X</span>
+  <select id="modelsel" title="الموديل" onchange="setModel(this.value)" style="display:none;max-width:44vw;margin:0 4px;padding:4px 6px;border-radius:10px;background:#1c1230;color:#e9b949;border:1px solid #e9b94955;font-size:12px"></select>
+  <button class="icon" onclick="openLive()" title="live"><i class="ico" data-ic="monitor"></i><span class="livedot"></span></button>
+  <button class="icon" onclick="go('pending')" title="approvals"><i class="ico" data-ic="bell"></i><span id="pc" class="badge z"></span></button>
+  <button class="icon" onclick="toggleMenu(event)" aria-label="menu"><i class="ico" data-ic="dots"></i></button>
+</header>
+<div id="menu">
+  <button onclick="newChat()"><i class="ico" data-ic="pen"></i> <span data-i="newChat"></span></button>
+  <button onclick="home()"><i class="ico" data-ic="chat"></i> <span data-i="tasks"></span></button>
+  <button onclick="openLive()"><i class="ico" data-ic="monitor"></i> <span data-i="live"></span></button>
+  <button onclick="go('pending')"><i class="ico" data-ic="clock"></i> <span data-i="approvals"></span></button>
+  <button onclick="go('files')"><i class="ico" data-ic="folder"></i> <span data-i="files"></span></button>
+  <button onclick="admCur='server';go('admin');try{closeMenu()}catch(e){}" id="srvbtn" style="display:none"><i class="ico" data-ic="cpu"></i> <span>🖥️ السيرفر</span></button>
+  <button onclick="go('vault')"><i class="ico" data-ic="lock"></i> <span data-i="accounts"></span></button>
+  <button onclick="go('wallet')"><i class="ico" data-ic="wallet"></i> <span data-i="wallet"></span></button>
+  <button onclick="go('mem')"><i class="ico" data-ic="db"></i> <span data-i="memory"></span></button>
+  <button onclick="go('tools')"><i class="ico" data-ic="wrench"></i> <span data-i="tools"></span></button>
+  <hr>
+  <button onclick="toggleLang();closeMenu()"><i class="ico" data-ic="globe"></i> <span data-i="language"></span>: <b id="langname"></b></button>
+  <button onclick="go('settings')"><i class="ico" data-ic="sliders"></i> <span data-i="settings"></span></button>
+  <button onclick="go('admin')" id="adminbtn" style="display:none"><i class="ico" data-ic="shield"></i> <span data-i="admin"></span></button>
+  <button onclick="admCur='mail';go('admin')" id="mailbtn" style="display:none"><i class="ico" data-ic="chat"></i> <span>إيميل</span></button>
+  <button onclick="closeMenu();location.href='/support?app=lsai&lang='+(localStorage.lsx_lang||'ar')" id="supportbtn"><i class="ico" data-ic="chat"></i> <span>🛟 الدعم</span></button>
+  <hr>
+  <button onclick="logout()"><i class="ico" data-ic="logout"></i> <span data-i="logout"></span></button>
+</div>
+<main id="main">
+<section id="chat" class="on">
+  <div id="chome">
+    <div id="clist"></div>
+    <div id="archwrap" style="margin-top:14px"><a href="#" onclick="toggleArch();return false" class="mut"><i class="ico" data-ic="archive"></i> <span data-i="archived"></span></a><div id="alist2"></div></div>
+  </div>
+  <div id="conv" style="display:none">
+    <div class="row" style="justify-content:flex-end;gap:6px;flex-wrap:nowrap"><span style="flex:1"></span>
+      <button class="cp" style="flex:0" onclick="$('conv').classList.toggle('showsteps')"><i class="ico" data-ic="eye"></i> <span data-i="details"></span></button>
+      <button class="cp" style="flex:0" onclick="archiveCur()"><i class="ico" data-ic="archive"></i> <span data-i="archive"></span></button></div>
+    <div id="feed"></div>
+    <div id="typing" class="typing" style="display:none"><span class="dot"></span><span id="typtxt"></span></div>
+  </div>
+</section>
+<section id="pending"><div id="plist"></div></section>
+<section id="files">
+  <div class="card"><input type="file" id="up"><button class="btn" onclick="upload()" data-i="upload"></button></div>
+  <div id="flist"></div>
+</section>
+<section id="vault">
+  <div class="card"><h3 data-i="accounts"></h3><p class="mut" data-i="vaultHelp"></p>
+    <input id="vname" data-ip="vName" autocomplete="off"><input id="vsite" data-ip="vSite" autocomplete="off">
+    <input id="vuser" data-ip="vUser" autocomplete="off"><input id="vpass" type="password" data-ip="vPass" autocomplete="new-password">
+    <button class="btn" onclick="vaultSave()" data-i="saveEnc"></button>
+  </div>
+  <div id="vlist"></div>
+</section>
+<section id="wallet">
+  <div class="card"><h3><i class="ico" data-ic="wallet"></i> <span data-i="wallet"></span></h3><p class="mut" data-i="walletHelp"></p>
+    <input id="wname" data-ip="wName" autocomplete="off">
+    <input id="wnet" data-ip="wNet" autocomplete="off">
+    <input id="waddr" data-ip="wAddr" autocomplete="off" class="mono">
+    <textarea id="wseed" rows="3" data-ip="wSeed" autocomplete="off" autocapitalize="off" spellcheck="false" class="secret mono"></textarea>
+    <input id="wkey" type="password" data-ip="wKey" autocomplete="new-password" class="mono">
+    <label class="mut"><input type="checkbox" style="width:auto" onchange="$('wseed').classList.toggle('secret',!this.checked)"> <span data-i="showWords"></span></label><br>
+    <button class="btn" onclick="walletSave()" data-i="saveEnc"></button>
+  </div>
+  <div id="wlist"></div>
+</section>
+<section id="mem"><div id="mlist"></div></section>
+<section id="tools"><div class="card mut" data-i="toolsHelp"></div><div id="tlist"></div></section>
+<section id="settings">
+  <div class="card"><h3 data-i="language"></h3>
+    <select id="langsel" onchange="setLang(this.value)"><option value="ar">العربية</option><option value="en">English</option></select></div>
+  <div class="card"><h3 data-i="account"></h3><div id="acct"></div></div>
+  <div class="card" id="ghcard" style="display:none"><h3><i class="ico" data-ic="code"></i> GitHub</h3><p class="mut" data-i="ghHelp"></p>
+    <input id="ghrepo" placeholder="LuminaSouls/ls-ai-x" class="mono" autocomplete="off">
+    <input id="ghtok" type="password" placeholder="ghp_… (token: repo + workflow)" class="mono" autocomplete="new-password">
+    <button class="btn" onclick="ghSave()" data-i="saveEnc"></button> <span id="ghst" class="mut"></span></div>
+  <div class="card mut">LS AI X · LuminaSouls · v2.3</div>
+</section>
+<section id="admin">
+  <div class="card" id="livecard"><h3><i class="ico" data-ic="monitor"></i> <span data-i="livePass"></span></h3>
+    <div class="copyrow"><span class="mono" id="vncpw">••••••</span><button class="cp ic" id="vnccp" onclick="copyText($('vncpw').dataset.v||'',this)"></button><button class="btn g s" onclick="newLivePw()" data-i="change"></button></div>
+    <p class="mut" data-i="livePassHelp"></p></div>
+  <div class="admtabs" id="admtabs">
+    <button class="btn g s" data-t="server" onclick="admTab('server')">🖥️ شات السيرفر</button>
+    <button class="btn g s" data-t="offload" onclick="admTab('offload')">📱 تخزين على الموبايل</button>
+    <button class="btn g s" data-t="update" onclick="admTab('update')">⬆️ تحديث من GitHub</button>
+    <button class="btn s on" data-t="lic" onclick="admTab('lic')"><i class="ico" data-ic="key"></i> <span data-i="codes"></span></button>
+    <button class="btn g s" data-t="router" onclick="admTab('router')"><i class="ico" data-ic="cpu"></i> Models &amp; Router</button>
+    <button class="btn g s" data-t="prov" onclick="admTab('prov')"><i class="ico" data-ic="lock"></i> Providers &amp; Keys</button>
+    <button class="btn g s" data-t="agents" onclick="admTab('agents')"><i class="ico" data-ic="code"></i> Coding Agents</button>
+    <button class="btn g s" data-t="usage" onclick="admTab('usage')"><i class="ico" data-ic="list"></i> Usage</button>
+    <button class="btn g s" data-t="health" onclick="admTab('health')"><i class="ico" data-ic="cpu"></i> حالة السيرفر</button>
+    <button class="btn g s" data-t="clean" onclick="admTab('clean')"><i class="ico" data-ic="trash"></i> تنظيف السجلات</button>
+    <button class="btn g s" data-t="mail" onclick="admTab('mail')"><i class="ico" data-ic="chat"></i> إيميل</button>
+  </div>
+  <div id="adm-server" class="admpane" style="display:none">
+    <div class="card v4card"><h3>🖥️ شات السيرفر</h3>
+      <p class="mut">شات تشغيل السيرفر — موجود هنا بس في صفحة الإدارة، وبيشتغل فورًا حتى لو كل الأماكن مشغولة بمهام (مالوش طابور).</p>
+      <div id="srvfeed" class="v4feed"></div>
+      <div class="v4row"><textarea id="srvin" rows="2" placeholder="اكتب أمر للسيرفر… (مثال: حالة المهام، سجّل دخول بحساب محفوظ)" dir="auto"></textarea>
+        <button class="btn" onclick="srvSend()">إرسال</button></div>
+      <div id="srvstate" class="mut" style="font-size:12px;margin-top:6px"></div></div>
+  </div>
+  <div id="adm-offload" class="admpane" style="display:none">
+    <div class="card v4card"><h3>📱 تخزين على الموبايل</h3>
+      <p class="mut">الموبايل مش بيزوّد رام السيرفر، لكن ينفع يشيل <b>ملفات</b>: نسخ احتياطية قديمة وأرشيفات جلسات قديمة. «احفظ على الموبايل» بينزّل الملف ويخزنه جوه المتصفح هنا، وبعد ما البصمة (sha256) تتطابق بس، يتمسح من السيرفر ويفضى مكانه. «رجّعه للسيرفر» بيرفعه تاني لو احتجته.</p>
+      <div id="offdisk" style="font-weight:700;margin:8px 0"></div>
+      <div id="offlist"></div>
+      <h4 style="margin-top:14px">المحفوظ على الجهاز ده</h4><div id="offdev"></div>
+      <div id="offquota" class="mut" style="font-size:12px"></div></div>
+  </div>
+  <div id="adm-update" class="admpane" style="display:none">
+    <div class="card v4card"><h3>⬆️ تحديث LS AI X من GitHub</h3>
+      <p class="mut">الكود بيتحفظ في ريبو GitHub خاص. «فحص» يقارن، «تطبيق» ياخد نسخة احتياطية، يجرّب الكود الجديد (compile)، يركّبه ويعيد تشغيل التطبيق لما المهام تفضى، ولو الصحة فشلت يرجع للقديم لوحده.</p>
+      <div id="updinfo" style="white-space:pre-line;margin:8px 0"></div>
+      <div class="v4row" style="flex-wrap:wrap">
+        <button class="btn g s" onclick="updAct('init')">📤 أول رفع للكود الحالي</button>
+        <button class="btn g s" onclick="updAct('check')">🔍 فحص التحديثات</button>
+        <button class="btn s" onclick="updAct('apply')">⬆️ تطبيق التحديث</button>
+        <button class="btn r s" onclick="updAct('rollback')">↩️ رجوع للنسخة السابقة</button></div></div>
+  </div>
+  <div id="adm-health" class="admpane" style="display:none">
+    <div class="card"><h3><i class="ico" data-ic="cpu"></i> حالة السيرفر</h3>
+      <p class="mut">بيقولك المشكلة فين: مزود الموديل، المساحة، الرام، ولا مهمة وقفت. لو الموديل فصل، المهام بتتشغل تاني لوحدها كل دقيقتين (لحد ٤ مرات في الساعتين). «إعادة تشغيل التطبيق» بتعيد الواجهة والسيرفر وبترجّع المهام اللي كانت شغالة.</p>
+      <div id="hverdict" style="font-weight:700;margin:10px 0;font-size:15px"></div>
+      <div id="hdetail" class="mut" style="white-space:pre-line;font-size:13px"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
+        <button class="btn s" onclick="renderHealth()">🔍 افحص</button>
+        <button class="btn g s" onclick="healthAct('resume')">▶️ شغّل المهام الواقفة</button>
+        <button class="btn g s" style="border-color:#ff8a5c;color:#ffb08f" onclick="healthAct('restart')">🔄 إعادة تشغيل التطبيق</button>
+      </div></div>
+  </div>
+  <div id="adm-clean" class="admpane" style="display:none">
+    <div class="card"><h3><i class="ico" data-ic="trash"></i> تنظيف السجلات</h3>
+      <p class="mut">بعد ما المهمة تترفع ونتأكد من حالتها، امسح سجلاتها من الـ⋮ جنبها. «مسح السجلات» بيشيل جلسات الإيجنت واللوجات وأرشيفات السجل وخطوات المحادثة ويسيب الملفات والنتيجة. «مسح كامل» بيشيل المهمة بفولدرها كله من السيرفر. المهمة الشغالة مش بتتمسح. مهام المسابقات بيظهر جنبها عدّ تنازلي لحد القفل، وبعد ما تقفل والنتايج تطلع بساعة بتتمسح تلقائي (ونتيجتها بتتحفظ في ملخص).</p>
+      <div id="cldisk" class="mut" style="margin:8px 0"></div>
+      <div id="cllist"></div></div>
+  </div>
+  <div id="adm-mail" class="admpane" style="display:none">
+    <iframe id="mailfr" title="Email" style="width:100%;height:900px;border:0;border-radius:14px;background:#0B1426"></iframe>
+  </div>
+  <div id="adm-router" class="admpane" style="display:none">
+    <div class="card"><h3><i class="ico" data-ic="cpu"></i> Models &amp; Router</h3>
+      <p class="mut">Each role tries its models top to bottom and fails over automatically. An empty role uses "general"; an empty "general" uses the server default model (.env).</p>
+      <div id="rroles"></div>
+      <button class="btn" onclick="routerSave()">Save</button>
+      <div class="row" style="margin-top:8px"><select id="rtrole"></select><button class="btn g s" onclick="routerTest()">Test role</button></div>
+      <pre id="rtout" class="mono" style="display:none"></pre></div>
+    <div class="card"><h3><i class="ico" data-ic="list"></i> Router log</h3><div id="rlog"></div></div>
+  </div>
+  <div id="adm-prov" class="admpane" style="display:none">
+    <div id="plist"></div>
+    <div class="card"><h3>+ Add provider (any OpenAI-compatible API)</h3>
+      <input id="npid" placeholder="id, e.g. together" class="mono" autocomplete="off">
+      <input id="npname" placeholder="Name" autocomplete="off">
+      <input id="npurl" placeholder="https://api.example.com/v1" class="mono" autocomplete="off">
+      <button class="btn" onclick="provAdd()">Add</button></div>
+  </div>
+  <div id="adm-agents" class="admpane" style="display:none">
+    <div class="card"><h3><i class="ico" data-ic="code"></i> Run a coding agent</h3>
+      <div class="row"><select id="carun"></select><input id="cawd" value="test" placeholder="workdir in /data/workspace" class="mono"></div>
+      <div class="row"><input id="caprov" placeholder="provider (optional)" class="mono"><input id="camodel" placeholder="model (optional)" class="mono"></div>
+      <textarea id="caprompt" rows="3" placeholder="Prompt, e.g. create hello.py that prints hello"></textarea>
+      <button class="btn" onclick="caRun()">Run</button> <button class="btn r" onclick="caStop()">Stop</button>
+      <div id="cajob" class="mut"></div><pre id="calog" class="mono" style="max-height:45vh;overflow:auto"></pre></div>
+    <div id="calist"></div>
+  </div>
+  <div id="adm-usage" class="admpane" style="display:none">
+    <div class="card"><h3><i class="ico" data-ic="list"></i> Usage</h3><select id="umonth" onchange="renderUsage()"></select><div id="ulist"></div></div>
+  </div>
+  <div id="adm-lic" class="admpane">
+  <div class="card"><h3><i class="ico" data-ic="key"></i> <span data-i="genCodes"></span></h3>
+    <div class="row">
+      <input id="gcount" type="number" min="1" max="200" value="1" data-ip="count">
+      <input id="gval" type="number" min="1" value="30" data-ip="duration">
+      <select id="gunit" onchange="$('gval').disabled=this.value=='lifetime'">
+        <option value="days" data-i="days"></option><option value="hours" data-i="hours"></option><option value="lifetime" data-i="lifetime"></option></select>
+    </div>
+    <input id="gnote" data-ip="note">
+    <button class="btn" onclick="genCodes()" data-i="generate"></button>
+    <div id="newcodes"></div>
+  </div>
+  <div class="card"><h3><i class="ico" data-ic="list"></i> <span data-i="codes"></span></h3><div id="codelist" class="scroll"></div></div>
+  <div class="card"><h3><i class="ico" data-ic="cpu"></i> FreeLLMAPI</h3>
+    <div class="row"><select id="hrs" onchange="renderStats()"><option value="24">24h</option><option value="168">7d</option><option value="720">30d</option></select>
+    <a href="#" id="llmdash" target="_blank" data-i="openLlm"></a></div>
+    <div id="alist"></div></div>
+  </div>
+</section>
+</main>
+<div id="composer">
+  <div id="chips">
+    <button class="chip" onclick="openLive()"><span class="livedot on"></span><i class="ico" data-ic="monitor"></i> <span data-i="watch"></span></button>
+    <span id="workchip" class="chip work" style="display:none"><img src="/icon-192.png" alt="" class="wlogo"> <span id="worktxt"></span></span>
+    <span id="qchip" class="chip q" style="display:none"></span>
+    <button id="mfchip" class="chip" style="display:none;border-color:#e9b949;color:#ffd77a" onclick="mfSubmit()">⏫ <span id="mftxt">رفع للمسابقة</span></button>
+    <button id="impchip" class="chip" style="display:none;border-color:#ff8a5c;color:#ffb08f" onclick="mfImprove()">🔧 حسّن النتيجة</button>
+    <button id="prevchip" class="chip" style="display:none" onclick="v4preview()">👁 معاينة حية</button>
+    <button id="endchip" class="chip" style="display:none" onclick="endCur()">✅ <span id="endtxt">تم إنهاء المهمة</span></button>
+    <button id="stopchip" class="chip red" style="display:none" onclick="stopCur()"><i class="ico" data-ic="stop"></i> <span data-i="stop"></span></button>
+    <button id="newchip" class="chip" style="display:none" onclick="newChat()"><i class="ico" data-ic="pen"></i> <span data-i="newChat"></span></button>
+  </div>
+  <div id="livebox"></div>
+  <div id="atts"></div>
+  <div id="cbar">
+    <button class="round" onmousedown="event.preventDefault()" onclick="$('pick').click()" title="attach" id="attb"></button>
+    <textarea id="box" rows="1" data-ip="taskPh" enterkeyhint="send" autocomplete="off"></textarea>
+    <button class="round go" id="sendb" onmousedown="event.preventDefault()" ontouchend="event.preventDefault();send()" onclick="send()" title="send"></button>
+  </div>
+  <input type="file" id="pick" multiple style="display:none" onchange="attach(this.files);this.value=''">
+</div>
+</div>
+<div id="lockov"><div class="card"><h3><i class="ico" data-ic="lock"></i> <span data-i="live"></span></h3><p class="mut" data-i="liveAsk"></p>
+  <input id="livepw" type="password" inputmode="numeric" autocomplete="off" onkeydown="if(event.key=='Enter')liveUnlock()">
+  <div style="display:flex;gap:8px;justify-content:center;margin-top:8px"><button class="btn" onclick="liveUnlock()" data-i="open"></button><button class="btn g" onclick="history.back()">✕</button></div></div></div>
+<div id="liveov"><div class="bar"><button class="btn g s" onclick="history.back()">✕</button><b style="color:var(--gold2);flex:1" data-i="live"></b><span class="mut" style="font-size:12px" data-i="liveHint"></span></div>
+  <iframe id="vnc" allow="clipboard-read; clipboard-write"></iframe><img id="shot" style="display:none" alt=""></div>
+
+<script>
+const $=id=>document.getElementById(id);
+const T={
+ ar:{enterCode:"أدخل كود التفعيل (15 حرف ورقم)",activate:"تفعيل",ownerLogin:"دخول المالك",ownerToken:"توكن المالك",login:"دخول",
+  enterNewCode:"إدخال كود جديد",expired:"انتهت صلاحية الكود",expiredMsg:"صلاحية هذا الكود انتهت. تواصل مع LuminaSouls للحصول على كود جديد.",
+  revoked:"تم إيقاف الكود",revokedMsg:"هذا الكود تم إيقافه من الإدارة.",other_device:"الكود مفعّل على جهاز آخر",otherMsg:"كل كود يعمل على جهاز واحد. اطلب من الإدارة إعادة ضبط الجهاز.",
+  invalid:"الكود غير صحيح",badLen:"الكود لازم يكون 15 حرف/رقم",tasks:"المهام",live:"البث المباشر",approvals:"الموافقات",files:"الملفات",accounts:"الحسابات والإيميلات",
+  memory:"الذاكرة",tools:"الأدوات",language:"اللغة",settings:"الإعدادات",admin:"الإدارة",logout:"تسجيل الخروج",
+  taskPh:"اكتب أي مهمة... مثال: افتح موقع example.com واعمل حساب بإيميلي المحفوظ",run:"تنفيذ",send:"إرسال",stop:"إيقاف",followPh:"رسالة متابعة للمهمة دي",
+  liveHelp:"الشاشة المباشرة للمتصفح. تقدر تتحكم بنفسك (مثلاً تسجيل دخول Discord أو X، أو حل CAPTCHA بنفسك). الوكيل لا يتخطى CAPTCHA أو KYC.",
+  nothing:"مافيش حاجة مستنياك",task:"مهمة",wantsRun:"عايزة تنفذ",approve:"موافق",reject:"رفض",reply:"رد",upload:"رفع",download:"تحميل",
+  vaultHelp:"احفظ إيميل وباسورد (أو أي حساب) عشان الوكيل يستخدمهم للتسجيل والدخول. القيم مشفرة والوكيل نفسه ما يشوفهاش.",
+  vName:"الاسم (مثلاً gmail)",vSite:"الموقع (مثلاً gmail.com)",vUser:"الإيميل / اليوزر",vPass:"الباسورد",saveEnc:"حفظ مشفّر",del:"حذف",empty:"فاضي",
+  toolsHelp:"الأدوات اللي الوكيل يقدر يستخدمها. تقدر تطلب منه يبني أداة جديدة.",account:"الحساب",owner:"المالك (أدمن)",license:"كود ترخيص",
+  expires:"ينتهي",never:"مدى الحياة",activatedAt:"تاريخ التفعيل",genCodes:"توليد أكواد",count:"العدد",duration:"المدة",days:"أيام",hours:"ساعات",lifetime:"مدى الحياة",
+  note:"ملاحظة (اختياري)",generate:"توليد",codes:"الأكواد",openLlm:"فتح لوحة FreeLLMAPI",revoke:"إيقاف",unrevoke:"تفعيل",extend:"تمديد",resetDev:"فك الجهاز",
+  confirmDel:"حذف نهائي؟",extendAsk:"تمديد بكم؟ اكتب مثلاً 7d أو 12h أو life",copied:"اتنسخ",copy:"نسخ",status:"الحالة",device:"الجهاز",lastSeen:"آخر ظهور",created:"أُنشئ",
+  requests:"الطلبات",ok:"ناجحة",failed:"فاشلة",fallbacks:"تبديل تلقائي",tokens:"توكنز",keys:"المفاتيح",byProv:"حسب المزود",byModel:"حسب الموديل",cool:"في فترة تهدئة",recent:"آخر الطلبات",none:"لا يوجد",needsApproval:"يحتاج موافقتك"},
+ en:{enterCode:"Enter your activation code (15 letters and digits)",activate:"Activate",ownerLogin:"Owner login",ownerToken:"Owner token",login:"Log in",
+  enterNewCode:"Enter a new code",expired:"Code expired",expiredMsg:"This code has expired. Contact LuminaSouls for a new one.",
+  revoked:"Code revoked",revokedMsg:"This code was revoked by the admin.",other_device:"Code is active on another device",otherMsg:"Each code works on one device. Ask the admin to reset the device.",
+  invalid:"Invalid code",badLen:"The code must be 15 letters/digits",tasks:"Tasks",live:"Live view",approvals:"Approvals",files:"Files",accounts:"Accounts & emails",
+  memory:"Memory",tools:"Tools",language:"Language",settings:"Settings",admin:"Admin",logout:"Log out",
+  taskPh:"Type any task... e.g. open example.com and sign up with my saved email",run:"Run",send:"Send",stop:"Stop",followPh:"Follow-up message for this task",
+  liveHelp:"Live view of the agent's browser. You can take over (e.g. log in to Discord or X, or solve a CAPTCHA yourself). The agent never bypasses CAPTCHA or KYC.",
+  nothing:"Nothing waiting for you",task:"Task",wantsRun:"wants to run",approve:"Approve",reject:"Reject",reply:"Reply",upload:"Upload",download:"Download",
+  vaultHelp:"Save an email + password (or any account) for the agent to sign up / sign in with. Values are encrypted and the agent itself never sees them.",
+  vName:"Name (e.g. gmail)",vSite:"Site (e.g. gmail.com)",vUser:"Email / username",vPass:"Password",saveEnc:"Save encrypted",del:"Delete",empty:"Empty",
+  toolsHelp:"Tools the agent can use. You can ask it to build a new one.",account:"Account",owner:"Owner (admin)",license:"License code",
+  expires:"Expires",never:"Lifetime",activatedAt:"Activated",genCodes:"Generate codes",count:"Count",duration:"Duration",days:"days",hours:"hours",lifetime:"lifetime",
+  note:"Note (optional)",generate:"Generate",codes:"Codes",openLlm:"Open FreeLLMAPI dashboard",revoke:"Revoke",unrevoke:"Restore",extend:"Extend",resetDev:"Reset device",
+  confirmDel:"Delete permanently?",extendAsk:"Extend by? e.g. 7d, 12h or life",copied:"Copied",copy:"Copy",status:"Status",device:"Device",lastSeen:"Last seen",created:"Created",
+  requests:"Requests",ok:"ok",failed:"failed",fallbacks:"fallbacks",tokens:"Tokens",keys:"Keys",byProv:"By provider",byModel:"By model",cool:"Cooling down",recent:"Recent requests",none:"None",needsApproval:"needs your approval"}};
+Object.assign(T.ar,{newChat:"محادثة جديدة",archived:"المحادثات المتوقفة / المؤرشفة",details:"تفاصيل",archive:"أرشفة",watch:"البث المباشر",working:"شغال...",
+ taskPh:"اكتب رسالتك...",wallet:"محفظتي",walletHelp:"احفظ كلمات محفظتك (Seed) أو المفتاح الخاص. بيتحفظوا مشفّرين، والوكيل عمره ما يشوفهم: بيكتبهم بس في الصفحة اللي إنت تطلبها، وكل مرة بموافقتك في الشات.",
+ wName:"اسم المحفظة (مثلاً main)",wNet:"الشبكة (اختياري: Solana / Ethereum ...)",wAddr:"عنوان المحفظة (اختياري، مش سر)",wSeed:"كلمات المحفظة (12 / 24 كلمة)",wKey:"المفتاح الخاص (اختياري)",showWords:"إظهار الكلمات",
+ liveAsk:"اكتب باسورد البث المباشر",wrongPw:"الباسورد غلط",open:"فتح",change:"تغيير",livePass:"باسورد البث المباشر",livePassHelp:"أي حد يفتح البث المباشر في التطبيق لازم يكتب الباسورد ده. تقدر تنسخه أو تغيّره (التغيير يقفل أي جلسة مفتوحة).",_old1:"التطبيق بيدخله لوحده دلوقتي. هو VNC_PASSWORD في ملف .env على السيرفر (أول 8 حروف بس). لتغييره: عدّل السطر في .env وبعدين شغّل الأمر ده في فولدر المشروع:",
+ ghHelp:"عشان الوكيل يطور نفسه ويرفع التحديث على GitHub. اكتب الريبو والتوكن (صلاحيات repo و workflow).",saved:"اتحفظ ✓",notSet:"مش متظبط",isSet:"متظبط ✓",
+ liveHint:"اسحب واكتب زي الكمبيوتر",you:"إنت",answerPh:"اكتب الرد هنا...",answered:"اتبعت ✓",approved:"اتوافق ✓",rejected:"اترفض",stoppedMsg:"⏹ اتوقفت.",
+ copyAll:"نسخ الكل",submit:"إرسال",formSafe:"الباسورد بيتحفظ متشفر في الخزنة، والوكيل مش بيشوفه",openForm:"افتح الفورم",noChats:"ابدأ محادثة: اكتب أي مهمة تحت.",wantsUse:"عايز يستخدم",onPage:"في الصفحة",
+ tBrowse:"بيتصفح",tShell:"بينفذ أوامر",tFiles:"بيشتغل على الملفات",tMail:"بيقرا الإيميل",tMem:"بيراجع الذاكرة",tAsk:"مستني ردك",tDev:"بيطور نفسه",tThink:"بيفكر"});
+Object.assign(T.en,{newChat:"New chat",archived:"Stopped / archived chats",details:"Details",archive:"Archive",watch:"Live view",working:"Working...",
+ taskPh:"Type a message...",wallet:"My wallet",walletHelp:"Save your wallet words (seed) or private key. They are encrypted and the agent never sees them: it only types them into the page you ask for, with your approval in the chat each time.",
+ wName:"Wallet name (e.g. main)",wNet:"Network (optional)",wAddr:"Wallet address (optional, not secret)",wSeed:"Wallet words (12 / 24 words)",wKey:"Private key (optional)",showWords:"Show words",
+ liveAsk:"Enter the live view password",wrongPw:"Wrong password",open:"Open",change:"Change",livePass:"Live view password",livePassHelp:"Anyone opening the live view in the app must type this password. Copy it or change it (changing it closes open sessions).",_old1:"The app now enters it for you. It is VNC_PASSWORD in the server's .env (first 8 characters). To change it, edit that line in .env, then run in the project folder:",
+ ghHelp:"Lets the agent improve itself and push updates to GitHub. Enter the repo and a token (repo + workflow scopes).",saved:"Saved ✓",notSet:"not set",isSet:"set ✓",
+ liveHint:"Drag and type like a computer",you:"You",answerPh:"Type your answer...",answered:"Sent ✓",approved:"Approved ✓",rejected:"Rejected",stoppedMsg:"⏹ Stopped.",
+ copyAll:"Copy all",submit:"Submit",formSafe:"Passwords are saved encrypted in the vault; the agent never sees them",openForm:"Open form",noChats:"Start a chat: type any task below.",wantsUse:"wants to use",onPage:"on page",
+ tBrowse:"browsing",tShell:"running commands",tFiles:"working on files",tMail:"reading email",tMem:"checking memory",tAsk:"waiting for you",tDev:"updating itself",tThink:"thinking"});
+let lang=localStorage.lsx_lang||"ar";
+const t=k=>(T[lang]||T.ar)[k]||k;
+function applyLang(){document.documentElement.lang=lang;document.documentElement.dir=lang=="ar"?"rtl":"ltr";
+  document.querySelectorAll("[data-i]").forEach(e=>e.textContent=t(e.dataset.i));
+  document.querySelectorAll("[data-ip]").forEach(e=>e.placeholder=t(e.dataset.ip));
+  $("langname").textContent=lang=="ar"?"العربية":"English"; $("langsel").value=lang;}
+function setLang(l){lang=l;localStorage.lsx_lang=l;applyLang();if(cur&&cur!="chat")load(cur);}
+function toggleLang(){setLang(lang=="ar"?"en":"ar")}
+
+const device=localStorage.lsx_device||(localStorage.lsx_device=(crypto.randomUUID?crypto.randomUUID():Date.now().toString(36)+Math.random().toString(36).slice(2)+Math.random().toString(36).slice(2)));
+let session=localStorage.session||"", cur="chat", convId=null, lastStep=0, poller=null, me=null, liveOn=false;
+function screen(id){document.querySelectorAll(".screen").forEach(s=>s.classList.toggle("on",s.id==id));
+  const sp=$("splash"); sp.style.opacity=0; setTimeout(()=>sp.style.display="none",400);}
+async function api(p,o={}){o.headers=Object.assign({"content-type":"application/json","x-session":session},o.headers||{});
+  const r=await fetch(p,o);
+  const ns=r.headers.get("x-new-session"); if(ns){session=ns;localStorage.session=ns;}
+  if(r.status==401){showLogin();throw 0}
+  if(r.status==403){let d={};try{d=await r.json()}catch(e){} if(d.detail&&d.detail.license){showExpired(d.detail.license);throw 0} throw d}
+  if(!r.ok){let d={};try{d=await r.json()}catch(e){} if(!o.quiet)toast(typeof d.detail=="string"?d.detail:("Error "+r.status)); throw d}
+  return r.headers.get("content-type")?.includes("json")?r.json():r;}
+const ICP={"monitor": "<rect x=\"2\" y=\"3\" width=\"20\" height=\"14\" rx=\"2.5\"/><path d=\"M8 21h8M12 17v4\"/>", "bell": "<path d=\"M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9\"/><path d=\"M10.3 21a1.94 1.94 0 0 0 3.4 0\"/>", "dots": "<circle cx=\"12\" cy=\"5\" r=\"1.2\"/><circle cx=\"12\" cy=\"12\" r=\"1.2\"/><circle cx=\"12\" cy=\"19\" r=\"1.2\"/>", "back": "<path d=\"M19 12H5M12 19l-7-7 7-7\"/>", "pen": "<path d=\"M12 20h9\"/><path d=\"M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4Z\"/>", "chat": "<path d=\"M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z\"/>", "clock": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>", "folder": "<path d=\"M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z\"/>", "lock": "<rect x=\"3\" y=\"11\" width=\"18\" height=\"11\" rx=\"2\"/><path d=\"M7 11V7a5 5 0 0 1 10 0v4\"/>", "wallet": "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2\"/><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/>", "db": "<ellipse cx=\"12\" cy=\"5\" rx=\"9\" ry=\"3\"/><path d=\"M3 5v14a9 3 0 0 0 18 0V5\"/><path d=\"M3 12a9 3 0 0 0 18 0\"/>", "wrench": "<path d=\"M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z\"/>", "globe": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z\"/>", "sliders": "<path d=\"M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6\"/>", "shield": "<path d=\"M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z\"/>", "logout": "<path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9\"/>", "archive": "<rect x=\"2\" y=\"3\" width=\"20\" height=\"5\" rx=\"1\"/><path d=\"M4 8v11a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8M10 12h4\"/>", "eye": "<path d=\"M2 12s3-7 10-7 10 7 10 7-3 7-10 7-10-7-10-7Z\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>", "stop": "<rect x=\"6\" y=\"6\" width=\"12\" height=\"12\" rx=\"2.5\" fill=\"currentColor\" stroke=\"none\"/>", "code": "<path d=\"m16 18 6-6-6-6M8 6l-6 6 6 6\"/>", "key": "<circle cx=\"7.5\" cy=\"15.5\" r=\"5.5\"/><path d=\"m21 2-9.6 9.6M15.5 7.5l3 3L22 7l-3-3\"/>", "list": "<path d=\"M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01\"/>", "trash": "<path d=\"M3 6h18M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2\"/>", "file": "<path d=\"M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z\"/><path d=\"M14 2v6h6\"/>", "clip": "<path d=\"m21.44 11.05-9.19 9.19a6 6 0 0 1-8.49-8.49l8.57-8.57A4 4 0 1 1 18 8.84l-8.59 8.57a2 2 0 0 1-2.83-2.83l8.49-8.48\"/>", "alert": "<path d=\"M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0zM12 9v4M12 17h.01\"/>", "bulb": "<path d=\"M9 18h6M10 22h4M12 2a7 7 0 0 0-4 12.7V17h8v-2.3A7 7 0 0 0 12 2z\"/>", "cpu": "<rect x=\"4\" y=\"4\" width=\"16\" height=\"16\" rx=\"2\"/><rect x=\"9\" y=\"9\" width=\"6\" height=\"6\"/><path d=\"M9 1v3M15 1v3M9 20v3M15 20v3M20 9h3M20 14h3M1 9h3M1 14h3\"/>"};
+const I=(n,z=18)=>`<svg class="svi" viewBox="0 0 24 24" width="${z}" height="${z}" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${ICP[n]||""}</svg>`;
+const IC={
+ copy:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2.5"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+ check:'<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>',
+ plus:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+ up:'<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M5 12l7-7 7 7"/></svg>'};
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt=ts=>ts?new Date(ts*1000).toLocaleString(lang=="ar"?"ar-EG":"en-GB",{dateStyle:"medium",timeStyle:"short"}):"—";
+function toast(m){const d=document.createElement("div");d.textContent=m;d.style.cssText="position:fixed;bottom:90px;left:50%;transform:translateX(-50%);background:#000c;color:#fff;padding:8px 14px;border-radius:12px;z-index:99;font-size:14px";document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}
+async function copyText(txt,btn){try{await navigator.clipboard.writeText(txt)}catch(e){const a=document.createElement("textarea");a.value=txt;a.style.position="fixed";a.style.opacity=0;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()}
+  if(btn){const o=btn.innerHTML;btn.innerHTML=IC.check;btn.classList.add("ok");setTimeout(()=>{btn.innerHTML=o;btn.classList.remove("ok")},1400)}else toast(t("copied"));}
+
+document.querySelectorAll('[data-ic]').forEach(e=>e.innerHTML=I(e.dataset.ic));
+[['attb','plus'],['sendb','up'],['vnccp','copy']].forEach(([i,k])=>{const e=document.getElementById(i);if(e)e.innerHTML=IC[k]});
+function stopPoll(){clearInterval(poller);poller=null}
+function showLogin(){stopPoll();screen("s-login");}
+function showExpired(kind){stopPoll();screen("s-expired");
+  const m={expired:["expired","expiredMsg"],revoked:["revoked","revokedMsg"],other_device:["other_device","otherMsg"]}[kind]||["invalid","expiredMsg"];
+  $("xtitle").textContent=t(m[0]);$("xmsg").textContent=t(m[1]);}
+function newCode(){session="";localStorage.removeItem("session");fetch("/api/logout",{method:"POST"});showLogin();}
+
+$("code").addEventListener("input",e=>{e.target.value=e.target.value.toUpperCase().replace(/[^A-Z0-9]/g,"").slice(0,15)});
+$("code").addEventListener("keydown",e=>{if(e.key=="Enter")activate()});
+async function activate(){const code=$("code").value.trim(); $("lerr").textContent="";
+  if(code.length!=15){$("lerr").textContent=t("badLen");return}
+  const r=await fetch("/api/license/activate",{method:"POST",headers:{"content-type":"application/json"},
+    body:JSON.stringify({code,device_id:device,device_info:navigator.userAgent.slice(0,180)})});
+  const d=await r.json().catch(()=>({}));
+  if(r.ok){session=d.session;localStorage.session=session;boot();return}
+  const k=d.detail?.license||"invalid";
+  if(k=="expired"||k=="revoked"){showExpired(k);return}
+  $("lerr").textContent=t(k=="other_device"?"otherMsg":"invalid");}
+async function tokLogin(){const r=await fetch("/api/login/token",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({token:$("tok").value})});
+  if(r.ok){session=(await r.json()).session;localStorage.session=session;$("tok").value="";boot()} else $("lerr").textContent=t("invalid");}
+function ownerGoogle(){fetch("/api/config").then(r=>r.json()).then(c=>{if(!c.google_client_id)return;
+  const s=document.createElement("script");s.src="https://accounts.google.com/gsi/client";s.onload=()=>{
+  google.accounts.id.initialize({client_id:c.google_client_id,callback:async r=>{
+    const res=await fetch("/api/login/google",{method:"POST",headers:{"content-type":"application/json"},body:JSON.stringify({credential:r.credential})});
+    if(res.ok){session=(await res.json()).session;localStorage.session=session;boot()} else $("lerr").textContent=t("invalid");}});
+  google.accounts.id.renderButton($("gbtn"),{theme:"filled_black",size:"large"});};document.head.appendChild(s);}).catch(()=>{});}
+async function logout(){closeMenu();await fetch("/api/logout",{method:"POST"});session="";localStorage.removeItem("session");showLogin();}
+
+function toggleMenu(e){e.stopPropagation();$("menu").classList.toggle("on")}
+function closeMenu(){$("menu").classList.remove("on")}
+document.addEventListener("click",e=>{if(!$("menu").contains(e.target))closeMenu()});
+
+/* ---------- navigation: the phone's Back button always returns to the chat ---------- */
+function show(st){ // st = {v:"home"} | {v:"conv",id} | {v:"sec",s} | {v:"live"}
+  closeMenu(); st=st||{v:"home"};
+  if(st.v!="live") closeLive();
+  if(st.v=="live"){openLiveUI();return}
+  const chat=st.v=="home"||st.v=="conv"; cur=chat?"chat":st.s;
+  if(cur=="admin"&&!me?.admin){cur="chat";}
+  document.querySelectorAll("main section").forEach(x=>x.classList.toggle("on",x.id==cur));
+  $("s-app").classList.toggle("chatmode",cur=="chat");
+  $("backbtn").classList.toggle("on",st.v!="home");
+  if(cur=="chat"){ if(st.v=="conv") openConvUI(st.id); else homeUI(); }
+  else { convId=null; $("htitle").textContent="LS AI X"; load(cur); $("main").scrollTop=0; }
+}
+function nav(st){history.pushState(st,"");show(st)}
+window.addEventListener("popstate",e=>show(e.state));
+function go(s){nav({v:"sec",s})}
+function home(){ if(history.state&&history.state.v!="home"){history.back();setTimeout(()=>{if(history.state?.v!="home")show({v:"home"})},250)} else show({v:"home"}); }
+function newChat(){convId=null;show({v:"home"});history.replaceState({v:"home"},"");setTimeout(()=>$("box").focus(),50)}
+
+/* ---------- live screen (no password prompt: the app passes it) ---------- */
+let shotTimer=null;
+function openLive(){closeMenu();nav({v:"live"})}
+async function openLiveUI(){ liveOn=true; let c={};
+  try{c=await api("/api/live",{headers:{"x-live-token":sessionStorage.liveTok||""}})}catch(e){}
+  if(c.locked){ $("lockov").classList.add("on"); $("livepw").value=""; setTimeout(()=>$("livepw").focus(),50); return; }
+  startLive(c.url);}
+async function liveUnlock(){ try{const r=await api("/api/live/unlock",{method:"POST",quiet:1,body:JSON.stringify({password:$("livepw").value})});
+    sessionStorage.liveTok=r.token; $("lockov").classList.remove("on"); startLive(r.url);}
+  catch(e){ toast(t("wrongPw")); $("livepw").value=""; } }
+function startLive(url){ $("liveov").classList.add("on"); if(!$("vnc").src&&url) $("vnc").src=url;
+  $("vnc").onerror=()=>{ $("vnc").style.display="none"; $("shot").style.display="block";
+    clearInterval(shotTimer); shotTimer=setInterval(async()=>{if(!liveOn)return;const r=await api("/api/screenshot",{quiet:1,headers:{"x-live-token":sessionStorage.liveTok||""}}); $("shot").src=URL.createObjectURL(await r.blob())},2000);};}
+function closeLive(){ if(!liveOn)return; liveOn=false; $("liveov").classList.remove("on"); $("lockov").classList.remove("on"); }
+
+/* ---------- chat home ---------- */
+let homeSig="", showArch=false;
+function homeUI(){convId=null;$("chome").style.display="";$("conv").style.display="none";$("htitle").textContent="LS AI X";
+  $("newchip").style.display="none"; setWorking(false); renderHome(true);}
+async function renderHome(force){const ts=await api("/api/tasks"); const sig=JSON.stringify(ts.map(k=>[k.id,k.status,k.working,k.title,k.deadline,k.results_out]));
+  if(!force&&sig==homeSig)return; homeSig=sig;
+  $("clist").innerHTML=ts.length?ts.map(k=>`<div class="citem" onclick="openConv(${k.id})">
+    ${k.working?'<span class="dot"></span>':`<span class="pill ${esc(k.status)}">${esc(stLabel(k.status))}</span>`}
+    <div class="tt"><b>${esc(k.title)}</b><span>${cdPill(k)} ${esc((k.result||"").slice(0,90))}</span></div>
+    <button class="xbtn" title="archive" onclick="event.stopPropagation();archiveTask(${k.id})">✕</button></div>`).join("")
+    :`<div class="hello"><img src="/logo.webp" alt=""><p>${t("noChats")}</p></div>`;
+  if(showArch)renderArch();}
+function stLabel(s){return({running:"…",done:"✓",failed:"✗",stopped:"⏹",paused:"⏸",queued:"…"})[s]||s}
+function toggleArch(){showArch=!showArch; if(showArch)renderArch(); else $("alist2").innerHTML="";}
+async function renderArch(){const ts=await api("/api/tasks?archived=1");
+  $("alist2").innerHTML=ts.map(k=>`<div class="citem" style="opacity:.75" onclick="openConv(${k.id})"><span class="pill ${esc(k.status)}">${esc(stLabel(k.status))}</span>
+   <div class="tt"><b>${esc(k.title)}</b><span>${esc((k.result||"").slice(0,90))}</span></div></div>`).join("")||`<p class="mut">${t("none")}</p>`;}
+async function archiveTask(id){await api(`/api/tasks/${id}/archive`,{method:"POST"});renderHome(true);}
+
+/* ---------- conversation ---------- */
+function openConv(id){nav({v:"conv",id})}
+function openConvUI(id){ if(convId!==id){convId=id;lastStep=-1;$("feed").innerHTML="";rendered=new Set();cards={};}
+  $("chome").style.display="none";$("conv").style.display="";$("newchip").style.display="";pollConv(true);}
+let rendered=new Set(), cards={}, convState={};
+const EXT={python:"py",py:"py",javascript:"js",js:"js",typescript:"ts",ts:"ts",html:"html",css:"css",json:"json",bash:"sh",sh:"sh",shell:"sh",
+  java:"java",kotlin:"kt",c:"c",cpp:"cpp","c++":"cpp",csharp:"cs",cs:"cs",go:"go",rust:"rs",php:"php",ruby:"rb",sql:"sql",yaml:"yml",yml:"yml",
+  xml:"xml",swift:"swift",dart:"dart",markdown:"md",md:"md",dockerfile:"Dockerfile",lua:"lua",r:"r",text:"txt",code:"txt"};
+function md(s,live){ // markdown: ```code``` blocks (copy / download / colors, no size limit), `inline`, **bold**, links
+  const parts=String(s??"").split(/```/); let h="";
+  parts.forEach((p,i)=>{ if(i%2){const open=live&&i==parts.length-1; const lg=(p.match(/^([\w+#.-]+)\n/)||[])[1]||"code";
+      const code=p.replace(/^[\w+#.-]*\n/,"").replace(open?/$^/:/\n+$/,""); const n=code?code.split("\n").length:0;
+      h+=`<div class="cb" data-lg="${esc(lg)}"><div class="cbh"><span>${esc(lg)}<span class="lines">${n} ${n==1?"line":"lines"}</span></span><span class="btns">`+
+      `<button class="cp ic" title="${t("copy")}" onclick="copyText(this.closest('.cb').querySelector('code').textContent,this)">${IC.copy}<span>${t("copy")}</span></button>`+
+      `<button class="cp ic" title="download" onclick="dlCode(this)">⬇<span>${lang=="ar"?"تحميل":"Download"}</span></button></span></div>`+
+      `<pre><code class="${open?"typing-caret":""}">${esc(code)}</code></pre></div>`;}
+    else h+=esc(i?p.replace(/^\n/,""):p).replace(/\n+$/,i<parts.length-1?"":"$&").replace(/`([^`\n]+)`/g,"<code>$1</code>").replace(/\*\*([^*\n]+)\*\*/g,"<b>$1</b>")
+      .replace(/^#{1,4} (.+)$/gm,"<b>$1</b>").replace(/(https?:\/\/[^\s<]+[^\s<.,:;)\]'"])/g,'<a href="$1" target="_blank" rel="noopener">$1</a>');});
+  return h;}
+function colorize(root){ if(!window.hljs)return; root.querySelectorAll(".cb pre code:not(.hljs)").forEach(c=>{
+  if(c.textContent.length>400000)return; const lg=c.closest(".cb").dataset.lg; const ok=lg&&hljs.getLanguage(lg);
+  try{ if(ok){c.innerHTML=hljs.highlight(c.textContent,{language:lg}).value; c.classList.add("hljs")} else hljs.highlightElement(c);}catch(e){} });}
+function dlCode(b){const cb=b.closest(".cb"),lg=(cb.dataset.lg||"code").toLowerCase(),txt=cb.querySelector("code").textContent;
+  const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain"}));
+  a.download=(lg=="dockerfile"?"Dockerfile":"code."+(EXT[lg]||"txt"));document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500);}
+/* v2.7: replies are typed out on screen, letters and code alike; long code fills its block line by line */
+function typeOut(d,text){const total=text.length; if(!total){return}
+  const frames=Math.max(20,Math.min(240,Math.ceil(total/12))); const step=Math.max(1,Math.ceil(total/frames)); let n=0;
+  d.classList.add("typing");
+  const tick=()=>{ n=Math.min(total,n+step); d.innerHTML=md(text.slice(0,n),n<total)+(n<total?'<span class="typing-caret"></span>':"");
+    if(nearBottom())toBottom(); if(n<total)setTimeout(tick,28); else {d.classList.remove("typing");colorize(d);} };
+  tick();}
+function bubble(cls,text,extra=""){const w=document.createElement("div");w.className="mwrap "+cls.split(" ")[0];
+  const d=document.createElement("div");d.className="msg "+cls; d.dataset.raw=text; w.dataset.raw=text;
+  if(bubble.animate&&cls[0]=="a"&&!extra){typeOut(d,text)} else {d.innerHTML=md(text)+extra; setTimeout(()=>colorize(d),0);}
+  const a=document.createElement("div");a.className="acts";a.innerHTML=`<button class="cp ic" title="${t("copy")}" onclick="copyText(this.closest('.mwrap').dataset.raw,this)">${IC.copy}</button>`;
+  w.appendChild(d);w.appendChild(a); w.classList.add("msg-w"); return w;}
+function friendly(name){name=name||"";return name.startsWith("browser")?t("tBrowse"):name=="shell"?t("tShell"):/file/.test(name)?t("tFiles"):
+  /gmail/.test(name)?t("tMail"):/remember|recall|conversation|skill/.test(name)?t("tMem"):name=="ask_user"?t("tAsk"):name.startsWith("selfdev")?t("tDev"):t("tThink");}
+let lastTool="";
+/* v2.3: never show raw HTTP/Python errors (old chats included) */
+function niceErr(e){e=String(e||"");
+  if(/429|Too Many Requests|exhausted|LLMBusy/i.test(e)) return "كل موديلات الذكاء المجانية مشغولة دلوقتي. ابعت «كمل» بعد دقيقة وهكمل من مكاني.";
+  if(/HTTPStatusError|Traceback|Error:|httpx|timeout/i.test(e)&&!/[\u0600-\u06FF]/.test(e)) return "حصلت مشكلة مؤقتة. ابعت «كمل» وهكمل من مكاني.";
+  return e;}
+function addStep(s){const key="s"+s.id+s.kind; if(rendered.has(key))return; rendered.add(key);
+  const d=JSON.parse(s.data), F=$("feed"); let el=null;
+  if(s.kind=="user"){ let ex=""; if(d.attachments?.length){ex=`<div class="att">`+d.attachments.map(a=>/\.(png|jpe?g|webp|gif)$/i.test(a)?`<img data-p="${esc(a)}" alt="">`:`<span>${I("clip",13)} ${esc(a.split("/").pop())}</span>`).join("")+`</div>`}
+    el=bubble("u",d.text||"",ex); }
+  else if(s.kind=="done") el=v4acts(bubble("a",d.result||""),s.task_id);
+  else if(s.kind=="reply") el=/^[✅❌⏫]/.test(d.text||"")?v4acts(bubble("a",d.text||""),s.task_id):bubble("a",d.text||"");
+  else if(s.kind=="error") el=bubble("a e",niceErr(d.error||""));
+  else if(s.kind=="ended"||s.kind=="queue"){el=document.createElement("div");el.className="msg sys";el.textContent=d.text||"";}
+  else if(s.kind=="stopped"){el=document.createElement("div");el.className="msg sys";el.textContent=t("stoppedMsg");}
+  else if(s.kind=="question"&&d.form){el=formCard(d);}
+  else if(s.kind=="question"){el=document.createElement("div");el.className="ask";el.id="q"+d.id;
+    el.innerHTML=`<div class="q">${md(d.question)}</div><div class="row2"><input id="qa${d.id}" placeholder="${t("answerPh")}" autocomplete="one-time-code" enterkeyhint="send">
+      <button class="btn" onmousedown="event.preventDefault()" onclick="answerQ(${d.id})">${IC.up}</button></div>
+      <div class="acts"><button class="cp ic" title="${t("copy")}" data-v="${esc(d.question)}" onclick="copyText(this.dataset.v,this)">${IC.copy}</button></div>`;
+    cards["q"+d.id]="q"; setTimeout(()=>{const i=$("qa"+d.id); i&&i.addEventListener("keydown",e=>{if(e.key=="Enter"){e.preventDefault();answerQ(d.id)}})},0);}
+  else if(s.kind=="approval_needed"){el=document.createElement("div");el.className="ask";el.id="a"+d.id;
+    const a=d.args||{}; const what=d.tool=="wallet_use"?`${I("wallet",16)} ${t("wantsUse")} <b>${esc(a.secret_name)}</b> ${t("onPage")} <span class="mono">${esc(a.page||"")}</span>`:
+      `${I("alert",16)} ${t("wantsRun")} <b>${esc(d.tool)}</b><pre>${esc(JSON.stringify(a,null,1)).slice(0,800)}</pre>`;
+    el.innerHTML=`<div class="q">${what}</div><div class="row2"><button class="btn" onclick="decide(${d.id},true)">${t("approve")}</button><button class="btn r" onclick="decide(${d.id},false)">${t("reject")}</button></div>`;
+    cards["a"+d.id]="a";}
+  else { // hidden technical steps (shown with "details")
+    if(s.kind=="tool") lastTool=d.name;
+    const x=s.kind=="tool"?`${I("wrench",13)} ${esc(d.name)} ${JSON.stringify(d.args).slice(0,200)}`:s.kind=="observation"?String(d.output).slice(0,300):s.kind=="thought"?I("bulb",13)+" "+esc(d.text):"";
+    if(!x)return; el=document.createElement("div");el.className="steps";el.textContent=x;}
+  if(el&&(s.kind=="question"||s.kind=="approval_needed"))addX(el,s.kind,d.id);
+  if(el){F.appendChild(el); el.querySelectorAll?.("img[data-p]").forEach(loadImg);}
+}
+/* v2.2: every form / question / approval card has a close (X) button */
+function addX(el,kind,id){const b=document.createElement("button");b.className="cp ic xbtn";b.title="✕";b.textContent="✕";
+  b.onclick=()=>kind=="approval_needed"?decide(id,false):closeQ(id); el.appendChild(b);}
+async function closeQ(id){const c=$("q"+id); if(!c||c.classList.contains("closed"))return;
+  await api(`/api/inputs/${id}/close`,{method:"POST"});
+  c.classList.add("closed"); c.querySelectorAll("input,select,.fsub,.eye").forEach(e=>e.disabled=true);
+  c.querySelector(".q")?.insertAdjacentHTML("beforeend",` <i class="mut">✕</i>`); delete cards["q"+id]; pollConv();}
+async function loadImg(img){try{const r=await api("/api/files/download?path="+encodeURIComponent(img.dataset.p),{quiet:1});img.src=URL.createObjectURL(await r.blob())}catch(e){}}
+function nearBottom(){const m=$("main");return m.scrollHeight-m.scrollTop-m.clientHeight<160}
+function toBottom(){const m=$("main");m.scrollTop=m.scrollHeight}
+async function pollConv(first){ if(convId==null)return; const id=convId;
+  let f; try{f=await api(`/api/tasks/${id}/feed?after=${Math.max(0,lastStep)}`,{quiet:1})}catch(e){return}
+  if(id!==convId)return; const stick=first||nearBottom();
+  $("htitle").textContent=(f.title||"LS AI X")+(f.account?" · "+f.account.label+(f.account.the platform?" "+f.account.the platform:""):"");
+  bubble.animate=!first&&lastStep>0;
+  for(const s of f.steps){addStep(s); if(s.id>lastStep)lastStep=s.id;}
+  bubble.animate=false;
+  const q=f.queue; $("qchip").style.display=q>0?"":"none"; $("qchip").textContent=(lang=="ar"?"رقمك في الطابور: ":"Queue position: ")+q;
+  $("mfchip").style.display=(me?.admin&&f.slug)?"":"none"; if(f.slug){const c=cdTxt({deadline:f.deadline,results_out:f.results_out});$("mftxt").textContent="رفع للمسابقة"+(c?" · "+c.replace("⏱ ",""):"");}
+  $("impchip").style.display=me?.admin?"":"none"; $("prevchip").style.display=f.slug?"none":"";
+  $("endchip").style.display=f.holds_slot?"":"none"; $("endtxt").textContent=lang=="ar"?"تم إنهاء المهمة":"End task";
+  const lb=$("livebox"); if(f.live&&f.working){lb.style.display="";lb.textContent=f.live.slice(-600);} else lb.style.display="none";
+  if(lastStep<0)lastStep=0;
+  // close cards that are no longer pending (answered here, in the bell, or task stopped) — without touching others
+  for(const k in cards){const pend=k[0]=="q"?f.pending.questions:f.pending.approvals; const id2=+k.slice(1);
+    if(!pend.includes(id2)){const c=$(k); if(c&&!c.classList.contains("closed")){c.classList.add("closed"); c.querySelector(".q").insertAdjacentHTML("beforeend",` <i class="mut">✓</i>`)} delete cards[k];}}
+  setWorking(f.working, f.pending.questions.length||f.pending.approvals.length);
+  if(stick)toBottom();}
+function setWorking(on,waiting){ // LS AI X logo above the composer while it works; you can still send messages
+  $("workchip").style.display=on?"":"none"; $("stopchip").style.display=on?"":"none";
+  $("worktxt").textContent=waiting?t("tAsk"):t("working").replace("...","")+" · "+friendly(lastTool); $("typing").style.display="none"; }
+function formCard(d){const f=d.form,el=document.createElement("div");el.className="ask form";el.id="q"+d.id;
+  const ico=f.fields.some(x=>x.type=="password")?"lock":f.fields.some(x=>x.type=="code")?"key":"list";
+  let h=`<div class="q fh">${I(ico,18)}<b>${esc(f.title)}</b></div>`+(f.site?`<div class="mut fs">${I("globe",13)} ${esc(f.site)}</div>`:"");
+  f.fields.forEach((x,i)=>{const id=`ff${d.id}_${i}`;h+=`<label class="fl" for="${id}">${esc(x.label||x.name)}</label>`;
+    if(x.type=="select")h+=`<select id="${id}" data-n="${esc(x.name)}">${(x.options||[]).map(o=>`<option>${esc(o)}</option>`).join("")}</select>`;
+    else{const ty=x.type=="password"||x.type=="secret"?"password":x.type=="email"?"email":x.type=="tel"?"tel":x.type=="url"?"url":"text";
+      const ac=ty=="password"?"new-password":x.type=="code"?"one-time-code":ty=="email"?"email":"off";
+      const im=x.type=="code"||x.type=="number"?' inputmode="numeric"':"";
+      h+=`<div class="fw"><input id="${id}" data-n="${esc(x.name)}" type="${ty}" autocomplete="${ac}"${im} dir="auto" autocapitalize="off" spellcheck="false">`+
+        (ty=="password"?`<button class="eye" type="button" onmousedown="event.preventDefault()" onclick="const i=$('${id}');i.type=i.type=='password'?'text':'password'">${I("eye",16)}</button>`:"")+`</div>`;}});
+  if(f.fields.some(x=>x.type=="password"||x.type=="secret")||f.save_as) h+=`<div class="mut fs">${I("shield",13)} ${t("formSafe")}</div>`;
+  h+=`<button class="btn w fsub" onmousedown="event.preventDefault()" onclick="submitForm(${d.id})">${t("submit")}</button>`;
+  el.innerHTML=h; cards["q"+d.id]="q";
+  setTimeout(()=>el.querySelectorAll("input").forEach(i=>i.addEventListener("keydown",e=>{if(e.key=="Enter"){e.preventDefault();submitForm(d.id)}})),0);
+  return el;}
+async function submitForm(id){const c=$("q"+id); if(!c||c.classList.contains("closed"))return; const v={};
+  c.querySelectorAll("[data-n]").forEach(i=>v[i.dataset.n]=i.value.trim());
+  if(Object.values(v).every(x=>!x))return;
+  await api(`/api/inputs/${id}`,{method:"POST",body:JSON.stringify({answer:JSON.stringify(v)})});
+  c.classList.add("closed"); c.querySelectorAll("input,select,.fsub,.eye").forEach(e=>e.disabled=true);
+  c.querySelector(".fsub").textContent=t("answered"); delete cards["q"+id]; pollConv();}
+async function answerQ(id){const i=$("qa"+id); const v=i.value.trim(); if(!v)return;
+  await api(`/api/inputs/${id}`,{method:"POST",body:JSON.stringify({answer:v})});
+  const c=$("q"+id); c.classList.add("closed"); c.querySelector(".q").insertAdjacentHTML("beforeend",`<div class="mut">${t("answered")}</div>`); delete cards["q"+id]; pollConv();}
+async function decide(id,ok){await api(`/api/approvals/${id}`,{method:"POST",body:JSON.stringify({ok})});
+  const c=$("a"+id); if(c){c.classList.add("closed"); c.querySelector(".q").insertAdjacentHTML("beforeend",`<div class="mut">${t(ok?"approved":"rejected")}</div>`); c.querySelector(".row2").style.display="none";}
+  delete cards["a"+id]; renderPending(true);}
+async function endCur(){if(convId==null)return; await api(`/api/tasks/${convId}/end`,{method:"POST"}); pollConv();}
+async function stopCur(){if(convId==null)return; await api(`/api/tasks/${convId}/stop`,{method:"POST"}); pollConv();}
+async function mfSubmit(){if(convId==null)return; if(!confirm("أجمع سجل الجلسات من المهمة دي وأفحصه وأرفع آخر نسخة للمسابقة؟"))return;
+  try{const r=await api(`/api/tasks/${convId}/mfsubmit`,{method:"POST"}); toast("بدأ الرفع: commit "+r.commit+(r.dirty?" (فيه تعديلات مش متسجلة، هرفع آخر commit)":"")); pollConv();}catch(e){}}
+async function mfImprove(){if(convId==null)return; if(!confirm("أبعتله إن النتيجة مش كويسة ويبدأ يدوّر على المشكلة ويحسّن ويرفع؟"))return;
+  try{const r=await api(`/api/tasks/${convId}/improve`,{method:"POST"}); toast(r.state=="queued"?"وصلته وهو شغال، هيبدأ التحسين":"بدأ التحسين"); pollConv();}catch(e){}}
+async function renderHealth(){$("hverdict").textContent="بفحص...";$("hdetail").textContent="";
+  try{const h=await api("/api/admin/health");$("hverdict").textContent=h.verdict;
+    const p=h.provider, gb=x=>(x/1e9).toFixed(1);
+    let t=`الموديل (XingChi): ${p.ok?"شغال":"واقع"} ${p.code?("· كود "+p.code):""} ${p.ms?("· "+p.ms+"ms"):""}\nالمساحة الفاضية: ${gb(h.disk.free)} من ${gb(h.disk.total)} جيجا\nالرام الفاضي: ${h.mem_free_gb} جيجا · الضغط: ${h.load}`;
+    if(h.problems.length>1) t+="\n\nمشاكل تانية:\n- "+h.problems.slice(1).join("\n- ");
+    t+="\n\nالمهام:\n"+h.tasks.filter(x=>x.open).map(x=>`#${x.id} ${x.alive?"🟢 شغالة":"⚪ واقفة"}${x.model_err?" · آخر لوج فيه فصل موديل":""} · آخر نشاط من ${x.idle_min} د`).join("\n");
+    $("hdetail").textContent=t;}catch(e){$("hverdict").textContent="❌ التطبيق مش بيرد — غالبًا محتاج إعادة تشغيل"}}
+async function healthAct(w){if(w=="restart"&&!confirm("أعيد تشغيل التطبيق؟ الصفحة هتفصل ثواني وترجع، والمهام اللي شغالة هتتشغل تاني."))return;
+  try{const r=await api("/api/admin/health/act",{method:"POST",body:JSON.stringify({what:w})});
+    if(w=="resume")toast(r.resumed.length?("اتشغلت: #"+r.resumed.join(" #")):"مفيش مهام واقفة محتاجة تشغيل");
+    else{toast("بيعيد التشغيل... استنى ١٥ ثانية");setTimeout(renderHealth,15000)}}catch(e){}}
+async function archiveCur(){if(convId==null)return; await api(`/api/tasks/${convId}/archive`,{method:"POST"}); home();}
+
+/* ---------- composer (never re-rendered, so the keyboard stays open) ---------- */
+let pending=[];
+const box=$("box");
+box.addEventListener("input",()=>{box.style.height="auto";box.style.height=Math.min(box.scrollHeight,140)+"px"});
+box.addEventListener("keydown",e=>{if(e.key=="Enter"&&(e.ctrlKey||e.metaKey)){e.preventDefault();send()}});
+async function attach(files){for(const f of files){const fd=new FormData();fd.append("file",f);
+  const chip=document.createElement("span");chip.className="chip";chip.innerHTML=I("clock",14)+" "+esc(f.name);$("atts").appendChild(chip);
+  try{const r=await fetch("/api/files/upload",{method:"POST",body:fd,headers:{"x-session":session}}); const d=await r.json(); if(!r.ok)throw d;
+    pending.push(d.path); chip.innerHTML=I("clip",14)+" "+esc(f.name)+" ✕"; chip.onclick=()=>{pending=pending.filter(p=>p!=d.path);chip.remove()};}
+  catch(e){chip.remove();toast("upload failed")}}}
+let sending=false;
+async function send(){ if(sending)return; const text=box.value.trim(); if(!text&&!pending.length)return; sending=true;
+  const body=JSON.stringify({text,attachments:pending});
+  try{ if(convId==null){const r=await api("/api/tasks",{method:"POST",body}); box.value="";clearAtt(); nav({v:"conv",id:r.id});}
+       else {await api(`/api/tasks/${convId}/message`,{method:"POST",body}); box.value="";clearAtt(); pollConv(true);} }
+  finally{sending=false; box.style.height="auto";}}
+function clearAtt(){pending=[];$("atts").innerHTML="";}
+
+/* ---------- approvals page (bell) ---------- */
+let pendSig="";
+async function renderPending(onlyBadge){const p=await api("/api/pending",{quiet:1}); const n=p.approvals.length+p.questions.length;
+  $("pc").textContent=n||""; $("pc").classList.toggle("z",!n); if(onlyBadge&&cur!="pending")return;
+  const sig=JSON.stringify([p.approvals.map(a=>a.id),p.questions.map(q=>q.id)]);
+  if(onlyBadge&&sig==pendSig)return; // never rebuild while you type
+  if(document.activeElement&&$("plist").contains(document.activeElement)&&onlyBadge)return;
+  pendSig=sig; let h="";
+  for(const q of p.questions) if(q.form) h+=`<div class="ask" style="max-width:100%"><div class="q"><a href="#" onclick="openConv(${q.task_id});return false">#${q.task_id}</a> ${I("list",16)} ${esc(q.question)}</div><button class="btn w" onclick="openConv(${q.task_id})">${t("openForm")}</button></div>`; else h+=`<div class="ask" style="max-width:100%"><div class="q"><a href="#" onclick="openConv(${q.task_id});return false">#${q.task_id}</a> ${md(q.question)}</div>
+    <div class="row2"><input id="pa${q.id}" placeholder="${t("answerPh")}" autocomplete="one-time-code"><button class="btn" onmousedown="event.preventDefault()" onclick="ans(${q.id})">${IC.up}</button></div></div>`;
+  for(const a of p.approvals) h+=`<div class="ask" style="max-width:100%"><div class="q"><a href="#" onclick="openConv(${a.task_id});return false">#${a.task_id}</a> ${t("wantsRun")} <b>${esc(a.tool)}</b><pre>${esc(a.args).slice(0,800)}</pre></div>
+    <div class="row2"><button class="btn" onclick="dec(${a.id},true)">${t("approve")}</button><button class="btn r" onclick="dec(${a.id},false)">${t("reject")}</button></div></div>`;
+  $("plist").innerHTML=h||`<div class="card">${t("nothing")}</div>`;}
+async function ans(id){const v=$("pa"+id).value.trim(); if(!v)return; await api(`/api/inputs/${id}`,{method:"POST",body:JSON.stringify({answer:v})});pendSig="";renderPending();}
+async function dec(id,ok){await api(`/api/approvals/${id}`,{method:"POST",body:JSON.stringify({ok})});pendSig="";renderPending();}
+
+/* ---------- files ---------- */
+let cwd=".";
+async function renderFiles(){const fs=await api("/api/files?path="+encodeURIComponent(cwd));
+  $("flist").innerHTML=`<div class="card">${I("folder",16)} <span class="mono">${esc(cwd)}</span> ${cwd!="."?`<a href="#" onclick="cwd='.';renderFiles();return false">↩</a>`:""}</div>`+fs.map(f=>`<div class="card">${f.dir?
+    `${I("folder",16)} <a href="#" data-p="${esc(f.path)}" onclick="cwd=this.dataset.p;renderFiles();return false">${esc(f.name)}</a>`:
+    `${I("file",16)} ${esc(f.name)} <span class="mut">(${f.size}b)</span> <a href="#" data-p="${esc(f.path)}" onclick="dl(this.dataset.p);return false">${t("download")}</a>`}</div>`).join("");}
+async function dl(p){const r=await api("/api/files/download?path="+encodeURIComponent(p)); const b=await r.blob();
+  const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=p.split("/").pop();a.click();}
+async function upload(){const f=$("up").files[0];if(!f)return;const fd=new FormData();fd.append("file",f);
+  await fetch("/api/files/upload",{method:"POST",body:fd,headers:{"x-session":session}});renderFiles();}
+
+/* ---------- accounts (vault) + wallet ---------- */
+async function renderVault(){const v=(await api("/api/vault")).filter(x=>(x.kind||"login")=="login");
+  $("vlist").innerHTML=v.map(x=>`<div class="card">${I("lock",16)} <b>${esc(x.name)}</b> ${esc(x.site)} <span class="mut mono">${esc(x.username||"")}</span>
+  <button class="btn r s" data-n="${esc(x.name)}" onclick="vdel(this.dataset.n,renderVault)">${t("del")}</button></div>`).join("");}
+async function vaultSave(){if(!$("vname").value.trim())return; const _vn=$("vname").value.trim();
+  await api("/api/vault",{method:"POST",body:JSON.stringify({name:$("vname").value.trim(),site:$("vsite").value,
+  fields:{username:$("vuser").value,password:$("vpass").value}})}); $("vpass").value="";$("vuser").value="";$("vname").value="";$("vsite").value=""; toast(t("saved")); renderVault(); if(me?.admin&&confirm("أخلي السيرفر يسجل دخول بالحساب ده دلوقتي؟")){try{const r=await api("/api/server-chat/signin",{method:"POST",body:JSON.stringify({name:_vn})});closeMenu&&closeMenu();openConv(r.id);}catch(e){}}}
+async function openServer(){try{const r=await api("/api/server-chat",{method:"POST"});try{closeMenu()}catch(e){};openConv(r.id);}catch(e){}}
+async function vdel(n,after){if(confirm(t("del")+" "+n+"?")){await api("/api/vault/"+encodeURIComponent(n),{method:"DELETE"});after();}}
+async function renderWallet(){const v=(await api("/api/vault")).filter(x=>x.kind=="wallet");
+  $("wlist").innerHTML=v.map(x=>`<div class="card">${I("wallet",16)} <b>${esc(x.name)}</b> <span class="pill">${esc(x.site||"")}</span> <span class="pill">${esc(x.fields.filter(f=>f!="address"&&f!="network").join(", "))}</span>
+   ${x.address?`<div class="copyrow"><span class="mono" style="font-size:12px;word-break:break-all">${esc(x.address)}</span><button class="cp" data-v="${esc(x.address)}" onclick="copyText(this.dataset.v,this)">${IC.copy}</button></div>`:""}
+   <button class="btn r s" data-n="${esc(x.name)}" onclick="vdel(this.dataset.n,renderWallet)">${t("del")}</button></div>`).join("");}
+async function walletSave(){const name=$("wname").value.trim()||"wallet"; const seed=$("wseed").value.trim().replace(/\s+/g," ");
+  if(!seed&&!$("wkey").value.trim()&&!$("waddr").value.trim())return;
+  await api("/api/vault",{method:"POST",body:JSON.stringify({name:"wallet-"+name.replace(/[^\w-]/g,"_"),site:$("wnet").value.trim(),kind:"wallet",
+    fields:{seed,private_key:$("wkey").value.trim(),address:$("waddr").value.trim(),network:$("wnet").value.trim()}})});
+  ["wname","wnet","waddr","wseed","wkey"].forEach(i=>$(i).value=""); toast(t("saved")); renderWallet();}
+
+async function renderMem(){const m=await api("/api/memory"); $("mlist").innerHTML=m.map(n=>`<div class="card"><b>${esc(n.topic)}</b>: ${esc(n.content)}</div>`).join("")||`<div class="card">${t("empty")}</div>`;}
+async function renderTools(){const ts=await api("/api/tools"); $("tlist").innerHTML=`<div class="card">`+ts.map(x=>`<div class="step"><b class="mono">${esc(x.name)}</b> — <span class="mut">${esc(x.description)}</span></div>`).join("")+`</div>`;}
+async function renderSettings(){$("acct").innerHTML=me.admin?`<span class="pill active">${t("owner")}</span>`:
+  `<div>${t("license")}: <b class="mono">${esc(me.code)}</b></div><div>${t("activatedAt")}: ${fmt(me.activated_at)}</div><div>${t("expires")}: <b>${me.expires_at?fmt(me.expires_at):t("never")}</b></div>`;
+  $("ghcard").style.display=me.admin?"":"none";
+  if(me.admin){
+    const v=await api("/api/vault"); const g=v.find(x=>x.kind=="github"); $("ghst").textContent=g?t("isSet")+" "+(g.site||""):t("notSet"); if(g&&!$("ghrepo").value)$("ghrepo").value=g.site||""; }}
+async function ghSave(){const repo=$("ghrepo").value.trim().replace(/^https?:\/\/github\.com\//,"").replace(/\.git$/,""); if(!repo)return;
+  await api("/api/vault",{method:"POST",body:JSON.stringify({name:"github",site:repo,kind:"github",fields:{repo,token:$("ghtok").value.trim()}})});
+  $("ghtok").value=""; toast(t("saved")); renderSettings();}
+
+/* ---------- admin ---------- */
+const tbl=(rows,cols)=>!rows?.length?`<i class="mut">${t("none")}</i>`:`<div class="scroll"><table>
+  <tr>${cols.map(c=>`<th>${c}</th>`).join("")}</tr>${rows.map(r=>`<tr>${cols.map(c=>`<td>${esc(r[c])}</td>`).join("")}</tr>`).join("")}</table></div>`;
+let admCur="lic";
+async function renderAdmin(){admTab(admCur); try{const c=await api("/api/live"); $("vncpw").dataset.v=c.password||""; $("vncpw").textContent=c.password||"";}catch(e){}}
+async function newLivePw(){const r=await api("/api/live/password",{method:"POST"}); $("vncpw").dataset.v=r.password; $("vncpw").textContent=r.password; sessionStorage.removeItem("liveTok"); toast(t("saved"));}
+function admTab(tb){admCur=tb; document.querySelectorAll("#admtabs .btn").forEach(b=>{const on=b.dataset.t==tb;b.classList.toggle("g",!on);b.classList.toggle("on",on)});
+  document.querySelectorAll(".admpane").forEach(p=>p.style.display=p.id=="adm-"+tb?"":"none");
+  if(caTimer&&tb!="agents"){clearInterval(caTimer);caTimer=null}
+  ({server:renderSrv,offload:renderOff,update:renderUpd,lic:()=>{renderCodes();renderStats()},router:renderRouter,prov:renderProv,agents:renderAgents,usage:renderUsage,clean:renderClean,health:renderHealth,mail:()=>{const f=$("mailfr");if(!f.src)f.src="/mail"}})[tb]();}
+
+/* ---- contest countdown ---- */
+function cdTxt(k){if(!k.deadline)return"";const ms=k.deadline*1000-Date.now();
+  if(ms<=0)return k.results_out?"انتهت · النتايج طلعت":"انتهت · مستني النتايج";
+  const m=Math.floor(ms/60000),d=Math.floor(m/1440),h=Math.floor(m%1440/60),mm=m%60;
+  return "⏱ باقي "+(d?d+"ي ":"")+(d||h?h+"س ":"")+mm+"د";}
+function cdPill(k){const x=cdTxt(k);if(!x)return"";const end=k.deadline*1000<=Date.now();const soon=!end&&k.deadline*1000-Date.now()<3600000;
+  return `<span class="cdp${end?" end":soon?" soon":""}" data-dl="${k.deadline}" data-ro="${k.results_out||0}" title="${esc(new Date(k.deadline*1000).toLocaleString())}">${x}</span>`;}
+setInterval(()=>document.querySelectorAll(".cdp").forEach(e=>{const k={deadline:+e.dataset.dl,results_out:+e.dataset.ro};e.textContent=cdTxt(k);
+  const end=k.deadline*1000<=Date.now();e.classList.toggle("end",end);e.classList.toggle("soon",!end&&k.deadline*1000-Date.now()<3600000);}),30000);
+async function clAuto(id,on){await api(`/api/admin/cleanup/${id}/auto`,{method:"POST",body:JSON.stringify({on})});toast(on?"هتتمسح تلقائي بعد ما تنتهي":"المسح التلقائي اتقفل");renderClean();}
+/* ---- cleanup ---- */
+const fmtB=b=>b>=1073741824?(b/1073741824).toFixed(1)+" GB":b>=1048576?Math.round(b/1048576)+" MB":Math.round((b||0)/1024)+" KB";
+async function renderClean(){$("cllist").innerHTML='<i class="mut">...</i>';const d=await api("/api/admin/cleanup");
+  $("cldisk").innerHTML=`المساحة الفاضية على السيرفر: <b>${fmtB(d.disk.free)}</b> من ${fmtB(d.disk.total)}`+(d.stale_tmp?` · ملفات مؤقتة قديمة ${d.stale_tmp} (${fmtB(d.stale_tmp_bytes)}) <button class="btn g s" onclick="cleanTmp()">امسحها</button>`:"");
+  $("cllist").innerHTML=d.tasks.map(k=>`<div class="clrow"><div class="cli"><b>#${k.id} ${esc(k.title)}</b>
+   <span class="mut" style="font-size:12px">${k.running?"🟢 شغالة":esc(k.status||"")} · سجلات ${fmtB(k.logs_bytes)} · فولدر ${fmtB(k.folder_bytes)} · ${k.steps} خطوة</span> ${cdPill(k)}
+   ${k.submitted.length?`<div class="clok">✓ مرفوعة: ${k.submitted.map(x=>esc(x.id.slice(0,8))).join("، ")}</div>`:""}</div>
+   <div class="clm"><button class="cp ic" title="خيارات" onclick="clMenu(event,${k.id})">${I("dots")}</button>
+   <div class="clmenu" id="clm-${k.id}">${k.running?`<button disabled class="mut">المهمة شغالة، وقفها الأول</button>`:
+   `<button onclick="cleanTask(${k.id},'logs',${k.submitted.length})">مسح السجلات (${fmtB(k.logs_bytes)})</button><button class="dang" onclick="cleanTask(${k.id},'all',${k.submitted.length})">مسح كامل من السيرفر (${fmtB(k.logs_bytes+k.folder_bytes)})</button>`}${k.deadline?`<button onclick="clAuto(${k.id},${k.auto_delete?0:1})">${k.auto_delete?"✓ مسح تلقائي بعد الانتهاء (اقفله)":"شغّل المسح التلقائي بعد الانتهاء"}</button>`:""}</div></div></div>`).join("")||`<i class="mut">${t("none")}</i>`;
+}
+function clMenu(e,id){e.stopPropagation();const m=$("clm-"+id),o=m.style.display=="block";document.querySelectorAll(".clmenu").forEach(x=>x.style.display="none");m.style.display=o?"none":"block";}
+document.addEventListener("click",()=>document.querySelectorAll(".clmenu").forEach(x=>x.style.display="none"));
+async function cleanTask(id,mode,sub){const w=sub?"":"\n⚠️ المهمة دي مفيهاش رفع متسجل.";
+  if(!confirm((mode=="all"?`مسح المهمة #${id} بكل ملفاتها من السيرفر نهائيًا؟`:`مسح سجلات المهمة #${id}؟ الملفات والنتيجة هيفضلوا.`)+w))return;
+  try{const r=await api(`/api/admin/cleanup/${id}`,{method:"POST",body:JSON.stringify({mode})});toast("اتمسح، ووفرنا "+fmtB(r.freed));}catch(e){}
+  renderClean();}
+async function cleanTmp(){const r=await api("/api/admin/cleanup/tmp",{method:"POST"});toast("اتمسح "+r.removed+" مجلد، ووفرنا "+fmtB(r.freed));renderClean();}
+/* ---- v2.2 Models & Router ---- */
+let RT={roles:{}},PROVS=[];
+const optsP=sel=>PROVS.map(p=>`<option value="${esc(p.id)}" ${p.id==sel?"selected":""}>${esc(p.id)}${p.enabled?"":" (off)"}</option>`).join("");
+async function renderRouter(){[RT,PROVS]=await Promise.all([api("/api/admin/router"),api("/api/admin/providers")]);drawRoles();
+  $("rtrole").innerHTML=RT.role_names.map(r=>`<option>${r}</option>`).join("");
+  const L=await api("/api/admin/router/log?n=40");
+  $("rlog").innerHTML=!L.length?`<i class="mut">${t("none")}</i>`:L.map(e=>`<div class="step ${e.ok?"done":"error"}"><span class="mut">${fmt(e.ts)} · ${esc(e.role)}${e.task?" · #"+e.task:""}</span><br>${(e.attempts||[]).map(a=>`${a.ok?"✓":"✗"} <span class="mono">${esc(a.provider)}/${esc(a.real_model||a.model)}</span> ${a.ok?(a.ms||"")+"ms":esc(a.reason)}`).join("<br>")}</div>`).join("");}
+function drawRoles(){$("rroles").innerHTML=RT.role_names.map(r=>`<div class="step"><b>${r}</b>${(RT.roles[r]||[]).map((x,i)=>`<div class="rrow">
+  <select onchange="RT.roles['${r}'][${i}].provider=this.value">${optsP(x.provider)}</select>
+  <input class="mono" value="${esc(x.model)}" placeholder="model" onchange="RT.roles['${r}'][${i}].model=this.value.trim()">
+  <button class="btn ${x.enabled===false?"g":""} s" title="on/off${x.note?" ("+esc(x.note)+")":""}" onclick="RT.roles['${r}'][${i}].enabled=${x.enabled===false};drawRoles()">${x.enabled===false?"off":"on"}</button>
+  <button class="btn g s" onclick="mvRole('${r}',${i},-1)">↑</button><button class="btn g s" onclick="mvRole('${r}',${i},0)">✕</button></div>`).join("")}
+  <button class="btn g s" onclick="(RT.roles['${r}']=RT.roles['${r}']||[]).push({provider:'freellmapi',model:''});drawRoles()">+ model</button></div>`).join("");}
+function mvRole(r,i,d){const a=RT.roles[r]; if(d==0)a.splice(i,1); else if(i>0)[a[i-1],a[i]]=[a[i],a[i-1]]; drawRoles();}
+async function routerSave(){RT=Object.assign(RT,await api("/api/admin/router",{method:"PUT",body:JSON.stringify({roles:RT.roles})}));drawRoles();toast(t("saved"));}
+async function routerTest(){$("rtout").style.display="";$("rtout").textContent="…";
+  const d=await api("/api/admin/router/test",{method:"POST",body:JSON.stringify({role:$("rtrole").value})});$("rtout").textContent=JSON.stringify(d,null,1);renderRouterLogOnly();}
+async function renderRouterLogOnly(){const keep=RT;await renderRouter();RT=keep;drawRoles();}
+/* ---- v2.2 Providers & Keys ---- */
+async function renderProv(){PROVS=await api("/api/admin/providers");
+  $("plist").innerHTML=PROVS.map(p=>`<div class="card"><h3>${esc(p.name||p.id)} <span class="pill ${p.enabled?"active":""}">${p.enabled?"on":"off"}</span></h3>
+  <div class="mut mono">${esc(p.id)} · ${esc(p.base_url)}</div>${p.note?`<div class="mut">${esc(p.note)}</div>`:""}
+  <div class="mut">Key: <b class="mono">${esc(p.key||"not set")}</b>${p.key_source=="env"?" (from .env)":""} · this month: ${p.month_requests} req · $${p.month_cost}</div>
+  ${p.locked?"":`<div class="row"><input type="password" id="pk-${esc(p.id)}" placeholder="paste API key" class="mono" autocomplete="new-password"><button class="btn s" onclick="provKey('${esc(p.id)}')">Save key</button>${p.key_source=="admin"?`<button class="btn g s" onclick="provKey('${esc(p.id)}',1)">Remove key</button>`:""}</div>
+  <div class="row"><label class="mut">Budget $/month<input type="number" min="0" step="0.01" id="pb-${esc(p.id)}" value="${p.budget_usd||0}"></label><label class="mut">Request cap/month<input type="number" min="0" id="pc-${esc(p.id)}" value="${p.req_cap||0}"></label></div>
+  <label class="mut">Prices per 1M tokens (JSON, optional): {"model":{"in":0.1,"out":0.4}}<input class="mono" id="pp-${esc(p.id)}" value="${esc(JSON.stringify(p.prices||{}))}"></label>
+  ${p.builtin?"":`<input class="mono" id="pu-${esc(p.id)}" value="${esc(p.base_url)}">`}
+  <div class="row"><button class="btn s" onclick="provSave('${esc(p.id)}')">Save</button><button class="btn g s" onclick="provSave('${esc(p.id)}',${!p.enabled})">${p.enabled?"Disable":"Enable"}</button>
+   <input class="mono" id="pt-${esc(p.id)}" placeholder="test model (optional)"><button class="btn g s" onclick="provTest('${esc(p.id)}')">Test</button>
+   ${p.builtin?"":`<button class="btn r s" onclick="provDel('${esc(p.id)}')">${I("trash",16)}</button>`}</div>`}
+  <pre id="pto-${esc(p.id)}" class="mono" style="display:none"></pre></div>`).join("");}
+async function provKey(id,rm){const v=rm?"":$("pk-"+id).value.trim(); if(!rm&&!v)return; if(rm&&!confirm("Remove key?"))return;
+  await api(`/api/admin/providers/${id}/key`,{method:"POST",body:JSON.stringify({key:v})}); toast(t("saved")); renderProv();}
+async function provSave(id,en){const p=PROVS.find(x=>x.id==id); let prices={}; try{prices=JSON.parse($("pp-"+id).value||"{}")}catch(e){return toast("Prices: bad JSON")}
+  await api("/api/admin/providers",{method:"POST",body:JSON.stringify({id,name:p.name,base_url:$("pu-"+id)?$("pu-"+id).value.trim():p.base_url,
+   enabled:en===undefined?p.enabled:en,budget_usd:+$("pb-"+id).value||0,req_cap:+$("pc-"+id).value||0,prices,note:p.note||""})}); toast(t("saved")); renderProv();}
+async function provTest(id){const o=$("pto-"+id); o.style.display=""; o.textContent="…";
+  try{o.textContent=JSON.stringify(await api(`/api/admin/providers/${id}/test`,{method:"POST",body:JSON.stringify({model:$("pt-"+id).value.trim()})}),null,1)}catch(e){o.textContent=JSON.stringify(e)}}
+async function provDel(id){if(confirm(t("confirmDel")+" "+id)){await api("/api/admin/providers/"+id,{method:"DELETE"});renderProv();}}
+async function provAdd(){await api("/api/admin/providers",{method:"POST",body:JSON.stringify({id:$("npid").value.trim(),name:$("npname").value.trim(),base_url:$("npurl").value.trim(),enabled:true})});
+  ["npid","npname","npurl"].forEach(i=>$(i).value=""); toast(t("saved")); renderProv();}
+/* ---- v2.2 Coding Agents ---- */
+let caTimer=null;
+async function renderAgents(){const d=await api("/api/admin/agents"); PROVS=await api("/api/admin/providers");
+  const inst=d.agents.filter(a=>a.installed); const keep=$("carun").value;
+  $("carun").innerHTML=inst.length?inst.map(a=>`<option value="${a.id}" ${a.id==keep?"selected":""}>${esc(a.name)}</option>`).join(""):`<option value="">(install an agent below)</option>`;
+  $("calist").innerHTML=d.agents.map(a=>`<div class="card"><h3>${esc(a.name)} <span class="pill ${a.installed?"active":a.installable?"":"revoked"}">${a.installed?"installed":a.status}</span></h3>
+   <div class="mut"><a href="${esc(a.repo)}" target="_blank">${esc(a.repo.replace("https://github.com/",""))}</a> · license: ${esc(a.license)}${a.note?" · "+esc(a.note):""}</div>
+   ${a.install_cmd?`<div class="mono mut" style="font-size:11px">${esc(a.install_cmd)}</div>`:`<div class="mut">No verified install command yet.</div>`}
+   ${a.installable?`<div class="row"><button class="btn s" onclick="caAct('${a.id}','install')">${a.installed?"Reinstall":"Install"}</button>${a.installed?`<button class="btn g s" onclick="caAct('${a.id}','uninstall')">Uninstall</button>`:""}<button class="btn g s" onclick="caLog('${a.id}')">Log</button></div>
+   <div class="row"><select id="cas-p-${a.id}"><option value="">provider: auto (router coder)</option>${optsP(a.provider)}</select><input class="mono" id="cas-m-${a.id}" placeholder="model" value="${esc(a.model||"")}"><button class="btn g s" onclick="caSet('${a.id}')">Save</button></div>`:""}</div>`).join("");
+  caJob(d.job); if(!caTimer)caTimer=setInterval(async()=>{if(cur!="admin"||admCur!="agents"){clearInterval(caTimer);caTimer=null;return} try{caJob(await api("/api/admin/agents/status",{quiet:1}))}catch(e){}},2500);}
+function caJob(j){if(!j||!j.kind){$("cajob").textContent="Idle · free RAM "+(j?.free_mb??"?")+" MB";return}
+  $("cajob").textContent=`${j.running?"● running":"finished (exit "+j.rc+")"} · ${j.kind} ${j.agent}${j.model?" · "+j.provider+"/"+j.model:""} · free RAM ${j.free_mb} MB`;
+  if(j.log_tail!=null){const L=$("calog"); const end=L.scrollTop+L.clientHeight>=L.scrollHeight-20; L.textContent=j.log_tail; if(end)L.scrollTop=L.scrollHeight;}
+  if(caJob.was&&!j.running){caJob.was=false;renderAgents()} caJob.was=j.running;}
+async function caAct(id,a){if(a=="uninstall"&&!confirm("Uninstall "+id+"?"))return; caJob(await api(`/api/admin/agents/${id}/${a}`,{method:"POST"}));}
+async function caLog(id){const d=await api(`/api/admin/agents/${id}/log?kind=install`); $("calog").textContent=d.log||"(empty)";}
+async function caSet(id){await api(`/api/admin/agents/${id}/settings`,{method:"POST",body:JSON.stringify({provider:$("cas-p-"+id).value,model:$("cas-m-"+id).value.trim()})});toast(t("saved"));}
+async function caRun(){const agent=$("carun").value; if(!agent)return toast("Install an agent first"); const prompt=$("caprompt").value.trim(); if(!prompt)return;
+  caJob(await api("/api/admin/agents/run",{method:"POST",body:JSON.stringify({agent,prompt,workdir:$("cawd").value.trim()||"test",provider:$("caprov").value.trim(),model:$("camodel").value.trim()})}));}
+async function caStop(){await api("/api/admin/agents/stop",{method:"POST"}); toast("Stopped");}
+/* ---- v2.2 Usage ---- */
+async function renderUsage(){const d=await api("/api/admin/usage?month="+($("umonth").value||""));
+  $("umonth").innerHTML=(d.months.length?d.months:[d.month]).map(m=>`<option ${m==d.month?"selected":""}>${m}</option>`).join("");
+  d.rows.forEach(r=>{r.tokens=(r.prompt_tokens||0)+(r.completion_tokens||0);r.cost="$"+(r.cost||0).toFixed(4);r.last=fmt(r.last)});
+  $("ulist").innerHTML=`<h3>By provider + model</h3>${tbl(d.rows,["provider","model","requests","errors","tokens","cost","last"])}
+   <h3>Limits</h3>${tbl(d.providers.map(p=>({provider:p.id,enabled:p.enabled?"on":"off",requests:p.month_requests,cap:p.req_cap||"∞",cost:"$"+p.month_cost,budget:p.budget_usd?"$"+p.budget_usd:"∞"})),["provider","enabled","requests","cap","cost","budget"])}
+   <p class="mut">Counts calls made by LS AI X itself. Coding agents call providers directly and are not counted here.</p>`;}
+async function genCodes(){const unit=$("gunit").value;
+  const d=await api("/api/admin/licenses",{method:"POST",body:JSON.stringify({count:+$("gcount").value||1,value:+$("gval").value||1,unit,note:$("gnote").value})});
+  $("newcodes").innerHTML=d.codes.map(c=>`<div class="copyrow"><span class="mono">${esc(c)}</span><button class="btn g s" data-v="${esc(c)}" title="${t("copy")}" onclick="copyText(this.dataset.v,this)">${IC.copy}</button></div>`).join("")+
+    (d.codes.length>1?`<button class="btn g s" data-v="${esc(d.codes.join("\n"))}" onclick="copyText(this.dataset.v,this)">${IC.copy} ${t("copyAll")}</button>`:"");
+  renderCodes();}
+async function renderCodes(){const L=await api("/api/admin/licenses");
+  $("codelist").innerHTML=!L.length?`<i class="mut">${t("none")}</i>`:`<table><tr><th>Code</th><th>${t("status")}</th><th>${t("duration")}</th><th>${t("expires")}</th><th>${t("device")}</th><th>${t("lastSeen")}</th><th>${t("note")}</th><th></th></tr>`+
+  L.map(c=>{const dur=c.duration_sec==null?t("lifetime"):(c.duration_sec%86400==0?c.duration_sec/86400+" "+t("days"):Math.round(c.duration_sec/3600)+" "+t("hours"));
+   return `<tr><td class="mono" style="white-space:nowrap">${esc(c.code)} <button class="cp" data-v="${esc(c.code)}" onclick="copyText(this.dataset.v,this)">${IC.copy}</button></td><td><span class="pill ${c.state}">${c.state}</span></td><td>${dur}</td>
+   <td>${c.activated_at?(c.expires_at?fmt(c.expires_at):t("never")):"—"}</td><td class="mono">${esc(c.device_id||"—")}</td><td>${fmt(c.last_seen)}</td><td>${esc(c.note)}</td>
+   <td style="white-space:nowrap">${c.status=="revoked"?`<button class="btn g s" onclick="lic('${c.code}','unrevoke')">${t("unrevoke")}</button>`:`<button class="btn r s" onclick="lic('${c.code}','revoke')">${t("revoke")}</button>`}
+   <button class="btn g s" onclick="extendC('${c.code}')">${t("extend")}</button>
+   ${c.device_id?`<button class="btn g s" onclick="lic('${c.code}','reset-device')">${t("resetDev")}</button>`:""}
+   <button class="btn g s" onclick="delC('${c.code}')">${I("trash",16)}</button></td></tr>`}).join("")+`</table>`;}
+async function lic(code,action,body){await api(`/api/admin/licenses/${code}/${action}`,{method:"POST",body:JSON.stringify(body||{})});renderCodes();}
+async function extendC(code){const v=(prompt(t("extendAsk"),"7d")||"").trim().toLowerCase(); if(!v)return;
+  if(v.startsWith("life"))return lic(code,"extend",{value:1,unit:"lifetime"});
+  const m=v.match(/^(\d+)\s*([dh])?/); if(!m)return; lic(code,"extend",{value:+m[1],unit:m[2]=="h"?"hours":"days"});}
+async function delC(code){if(confirm(t("confirmDel")+" "+code)){await api("/api/admin/licenses/"+code,{method:"DELETE"});renderCodes();}}
+async function renderStats(){const d=await api("/api/admin/llm-stats?hours="+$("hrs").value);
+  $("llmdash").href=location.protocol+"//llm."+location.host+"/";
+  if(d.error){$("alist").innerHTML=`<div class="card">${I("alert",16)} ${esc(d.error)}</div>`;return}
+  const x=d.totals?.[0]||{}, c=d.catalog?.[0]||{};
+  $("alist").innerHTML=`<div class="step">${t("requests")}: <b>${x.requests||0}</b> · ${t("ok")} ${x.ok||0} · ${t("failed")} ${x.failed||0} · ${t("fallbacks")} ${d.fallbacks?.[0]?.n||0}<br>
+   ${t("tokens")}: in ${x.input_tokens||0} · out ${x.output_tokens||0} · avg ${x.avg_latency_ms||0}ms<br>
+   catalog: ${c.models||0} models / ${c.platforms||0} providers (v${esc(c.version)}) · model: <span class="mono">${esc(d.model)}</span></div>
+   <h3>${t("keys")}</h3>${tbl(d.keys,["platform","label","status","enabled","last_checked_at"])}
+   <h3>${t("byProv")}</h3>${tbl(d.by_provider,["platform","requests","ok","tokens","avg_latency_ms"])}
+   <h3>${t("byModel")}</h3>${tbl(d.by_model,["platform","model_id","requests","tokens"])}
+   <h3>${t("cool")}</h3>${tbl(d.cooldowns,["platform","model_id","until"])}
+   <h3>${t("recent")}</h3>${tbl(d.recent,["created_at","platform","model_id","status","tokens","latency_ms","error"])}`;}
+
+function load(s){({admin:renderAdmin,pending:()=>{pendSig="";renderPending()},files:renderFiles,vault:renderVault,wallet:renderWallet,mem:renderMem,
+  tools:renderTools,settings:renderSettings})[s]?.();}
+
+async function loadModels(){try{const d=await api("/api/model");const sel=$("modelsel");
+  sel.innerHTML=d.options.map(o=>`<option value="${esc(o.provider+"|"+o.model)}">${esc(o.label)}</option>`).join("");
+  sel.value=d.current.provider+"|"+d.current.model; sel.disabled=!d.can_change; sel.style.display="";
+  sel.title=d.ready?"الموديل":"⚠️ مفيش مفتاح للمزوّد ده: Admin > Providers";}catch(e){}}
+async function setModel(v){const [provider,model]=v.split("|");try{await api("/api/model",{method:"POST",body:JSON.stringify({provider,model})});toast("✓ "+model);}catch(e){toast("⚠️ "+(e.detail||e));loadModels();}}
+async function boot(){try{me=await api("/api/me")}catch(e){return}
+  loadModels();
+  $("adminbtn").style.display=me.admin?"":"none";$("srvbtn").style.display=me.admin?"":"none";$("mailbtn").style.display=me.admin?"":"none";
+  screen("s-app"); history.replaceState({v:"home"},""); show({v:"home"});
+  stopPoll(); let tick=0; poller=setInterval(async()=>{tick++;try{
+    if(cur=="chat"){ if(convId!=null) await pollConv(); else if(tick%2==0) await renderHome(); }
+    if(tick%2==0) await renderPending(true);}catch(e){}},1500);}
+applyLang();
+if("serviceWorker" in navigator) navigator.serviceWorker.register("/sw.js");
+if(session) boot(); else fetch("/api/me").then(r=>r.ok?boot():r.status==403?r.json().then(d=>d.detail?.license?showExpired(d.detail.license):showLogin()):showLogin()).catch(showLogin);
+</script>
+<script>
+/* ---- LS AI X v4 (2026-12-02): رفع/تحسين buttons, notifications, server chat in admin, device offload, GitHub update ---- */
+function v4acts(el,tid){if(tid==null||tid==window.v4srv)return el;const r=document.createElement("div");r.className="v4acts";
+  r.innerHTML=`<button class="up" onclick="v4act(${tid},'submit')">⏫ رفع</button><button class="im" onclick="v4act(${tid},'improve')">🔧 تحسين</button>`;
+  el.appendChild(r);return el;}
+async function v4act(tid,a){if(!confirm(a=="submit"?"أرفع/أسلّم النسخة دي؟":"أبعتله يحسّن النتيجة؟"))return;
+  try{const r=await api(`/api/tasks/${tid}/act`,{method:"POST",body:JSON.stringify({action:a})});
+    toast(a=="submit"?(r.commit?"بدأ الرفع: commit "+r.commit:"وصلته: هيجهّز الملفات النهائية"):(r.state=="queued"?"وصلته وهو شغال":"بدأ التحسين")); if(convId==tid)pollConv();}catch(e){}}
+function v4preview(){if(convId==null)return; window.open(`/preview/${convId}/`,"_blank");}
+/* notifications */
+let v4last=+(localStorage.v4last||0);
+async function v4poll(){if(!session&&!document.cookie)return; try{const d=await api("/api/notify?after="+v4last,{quiet:1});
+  if(!v4last){v4last=d.last;localStorage.v4last=v4last;return}
+  for(const e of d.events){ if(e.task==window.v4srv) continue; if(e.task==convId&&!document.hidden) continue; v4note(e);}
+  v4last=Math.max(v4last,d.last);localStorage.v4last=v4last;}catch(e){}}
+function v4note(e){const n=document.createElement("div");n.className="v4note";
+  const head=(e.kind=="done"?"✅ خلصت":e.kind=="ended"?"⏸️ وقفت":"🔔 تحديث")+" · #"+e.task;
+  n.innerHTML=`<span class="x" onclick="this.parentNode.remove()">✕</span><b>${esc(head)} — ${esc(e.title)}</b><div class="mut">${esc(e.text.slice(0,160))}</div>
+   <div class="v4acts"><button class="up" onclick="v4act(${e.task},'submit')">⏫ رفع</button><button class="im" onclick="v4act(${e.task},'improve')">🔧 تحسين</button>
+   <button class="up" style="border-color:var(--line);color:var(--txt);background:none" onclick="this.closest('.v4note').remove();openConv(${e.task})">فتح</button></div>`;
+  document.body.appendChild(n); setTimeout(()=>n.remove(),60000);
+  try{if(document.hidden&&"Notification" in window&&Notification.permission=="granted")new Notification("LS AI X · "+head,{body:e.title+"\n"+e.text.slice(0,120),icon:"/icon-192.png",tag:"t"+e.task});}catch(_){}}
+setInterval(v4poll,20000); setTimeout(v4poll,3000);
+document.addEventListener("click",()=>{try{if("Notification" in window&&Notification.permission=="default")Notification.requestPermission()}catch(e){}},{once:true});
+/* server chat inside admin */
+let srvLast=0,srvTimer=null;
+async function renderSrv(){try{const r=await api("/api/server-chat",{method:"POST"});window.v4srv=r.id;}catch(e){return}
+  $("srvfeed").innerHTML="";srvLast=0;await srvPoll(true);
+  if(!srvTimer)srvTimer=setInterval(()=>{if(cur!="admin"||admCur!="server"){clearInterval(srvTimer);srvTimer=null;return}srvPoll()},4000);}
+async function srvPoll(first){if(!window.v4srv)return;let f;try{f=await api(`/api/tasks/${window.v4srv}/feed?after=${srvLast}`,{quiet:1})}catch(e){return}
+  const F=$("srvfeed");for(const s of f.steps){if(s.id>srvLast)srvLast=s.id;let d={};try{d=JSON.parse(s.data)}catch(e){}
+    const t=s.kind=="user"?d.text:s.kind=="done"?d.result:s.kind=="reply"?d.text:s.kind=="ended"?d.text:null; if(!t)continue;
+    const m=document.createElement("div");m.className="m "+(s.kind=="user"?"u":s.kind=="ended"?"s":"a");m.innerHTML=md(t);F.appendChild(m);}
+  if(first||f.steps.length)F.scrollTop=F.scrollHeight;
+  $("srvstate").textContent=f.working?"⚙️ شغال دلوقتي… "+(f.live||"").slice(-120):"جاهز";}
+async function srvSend(){const v=$("srvin").value.trim();if(!v||!window.v4srv)return;$("srvin").value="";
+  await api(`/api/tasks/${window.v4srv}/message`,{method:"POST",body:JSON.stringify({text:v})});srvPoll();}
+/* device offload (IndexedDB) */
+function idb(){return new Promise((ok,no)=>{const r=indexedDB.open("lsaix-offload",1);r.onupgradeneeded=()=>r.result.createObjectStore("files",{keyPath:"name"});r.onsuccess=()=>ok(r.result);r.onerror=()=>no(r.error)})}
+async function idbAll(){const db=await idb();return new Promise(ok=>{const q=db.transaction("files").objectStore("files").getAll();q.onsuccess=()=>ok(q.result||[])})}
+async function idbPut(o){const db=await idb();return new Promise((ok,no)=>{const t=db.transaction("files","readwrite");t.objectStore("files").put(o);t.oncomplete=ok;t.onerror=()=>no(t.error)})}
+async function idbDel(n){const db=await idb();return new Promise(ok=>{const t=db.transaction("files","readwrite");t.objectStore("files").delete(n);t.oncomplete=ok})}
+const fmtSz=b=>b>1e9?(b/1e9).toFixed(2)+" GB":(b/1e6).toFixed(1)+" MB";
+async function renderOff(){try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
+  const d=await api("/api/admin/offload");$("offdisk").textContent=`مساحة السيرفر الفاضية: ${fmtSz(d.disk_free)} من ${fmtSz(d.disk_total)}`;
+  $("offlist").innerHTML=d.files.length?d.files.map(f=>`<div class="offrow"><span class="mono">${esc(f.name)}</span><span>${fmtSz(f.size)}</span><button class="btn s" onclick="offSave('${esc(f.name)}',this)">احفظ على الموبايل وفضّي السيرفر</button></div>`).join(""):`<i class="mut">مفيش ملفات تقيلة ينفع تتنقل دلوقتي</i>`;
+  const L=await idbAll();$("offdev").innerHTML=L.length?L.map(f=>`<div class="offrow"><span class="mono">${esc(f.name)}</span><span>${fmtSz(f.size)}</span><span><button class="btn g s" onclick="offGet('${esc(f.name)}')">تنزيل</button> <button class="btn g s" onclick="offBack('${esc(f.name)}')">رجّعه للسيرفر</button> <button class="btn r s" onclick="offDrop('${esc(f.name)}')">مسح</button></span></div>`).join(""):`<i class="mut">لسه مفيش</i>`;
+  try{const e=await navigator.storage.estimate();$("offquota").textContent=`مساحة المتصفح: مستخدم ${fmtSz(e.usage)} من ${fmtSz(e.quota)}`}catch(e){}}
+async function offSave(name,btn){btn.disabled=true;btn.textContent="بينزل…";
+  try{const r=await api("/api/admin/offload/file?name="+encodeURIComponent(name),{quiet:1});const blob=await r.blob();
+    const sha=[...new Uint8Array(await crypto.subtle.digest("SHA-256",await blob.arrayBuffer()))].map(x=>x.toString(16).padStart(2,"0")).join("");
+    await idbPut({name,blob,size:blob.size,sha,ts:Date.now()});
+    const c=await api("/api/admin/offload/confirm",{method:"POST",body:JSON.stringify({name,sha256:sha})});toast("اتحفظ على الموبايل وفضى "+fmtSz(c.freed));}
+  catch(e){toast("ماتمش — الملف لسه على السيرفر (ممكن مساحة المتصفح مش كفاية)")} renderOff();}
+async function offGet(name){const f=(await idbAll()).find(x=>x.name==name);if(!f)return;const a=document.createElement("a");a.href=URL.createObjectURL(f.blob);a.download=name.split("/").pop();a.click();}
+async function offBack(name){const f=(await idbAll()).find(x=>x.name==name);if(!f)return;const fd=new FormData();fd.append("file",f.blob,name.split("/").pop());
+  const r=await fetch("/api/admin/offload/restore",{method:"POST",body:fd,headers:{"x-session":session}});toast(r.ok?"رجع للسيرفر":"ماتمش");renderOff();}
+async function offDrop(name){if(!confirm("أمسحه من الموبايل؟ (مش موجود على السيرفر)"))return;await idbDel(name);renderOff();}
+/* GitHub self-update */
+async function renderUpd(){const d=await api("/api/admin/selfupdate");
+  $("updinfo").textContent=(d.configured?`الريبو: ${d.repo}`:"⚠️ GitHub مش متظبط: من الإعدادات ← GitHub حط اسم الريبو (LuminaSouls/ls-ai-x) والتوكن.")+
+   (d.pending?`\nطلب مستني: ${d.pending.action}`:"")+(d.status&&d.status.msg?`\nآخر حالة: ${d.status.msg} (${new Date((d.status.at||0)*1000).toLocaleString()})`:"");}
+async function updAct(a){if(a!="check"&&!confirm({init:"أرفع الكود الحالي للريبو؟",apply:"أطبّق آخر نسخة من GitHub؟ (فيه نسخة احتياطية ورجوع تلقائي)",rollback:"أرجع للنسخة اللي قبل آخر تحديث؟"}[a]))return;
+  await api("/api/admin/selfupdate",{method:"POST",body:JSON.stringify({action:a})});toast("اتبعت — السيرفر بينفذه خلال دقيقتين");setTimeout(renderUpd,1500);}
+</script>
+</body>
+</html>
