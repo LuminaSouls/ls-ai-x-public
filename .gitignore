@@ -1,0 +1,37 @@
+# secrets and local config
+.env
+.env.*
+!.env.example
+*.key
+*.pem
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+*-server-key
+.git-credentials
+auth.json
+vault.key
+# runtime data, logs, backups
+/data/
+*.log
+*.db
+*.sqlite*
+*.tgz
+*.tar.gz
+*.zip
+*.bak*
+*.orig*
+*.pre-*
+backups/
+offload/
+# deps and builds
+node_modules/
+.venv/
+venv/
+__pycache__/
+*.pyc
+dist/
+build/
+android/app/build/
+.gradle/
